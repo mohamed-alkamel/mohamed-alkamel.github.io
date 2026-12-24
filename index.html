@@ -1065,6 +1065,33 @@
     .platform-map{scroll-margin-top:175px}
   }
 
+  /* ---------- Barcode (QR) for physics grade 3 worksheets ---------- */
+  .qr-card{
+    display:flex;flex-wrap:wrap;align-items:center;gap:18px;
+    margin-top:16px;background:var(--surface);border:1.5px solid var(--gold);
+    border-radius:16px;padding:18px;box-shadow:0 4px 16px rgba(59,35,20,.08);
+  }
+  .qr-card img{
+    width:170px;height:170px;flex:none;background:#ffffff;
+    border:1.5px solid var(--line);border-radius:12px;padding:8px;
+  }
+  .qr-card-text{flex:1;min-width:220px}
+  .qr-card-text h3{margin:0 0 4px;font-family:"Amiri",serif;font-size:1.4rem;line-height:1.5;color:var(--heading)}
+  .qr-card-text p{margin:0 0 12px;color:var(--muted);font-weight:600;line-height:1.85}
+  .qr-actions{display:flex;flex-wrap:wrap;gap:8px}
+  .qr-actions a{
+    background:var(--primary);color:var(--primary-ink);text-decoration:none;
+    border:1.5px solid var(--gold);border-radius:10px;padding:9px 18px;
+    font-weight:800;line-height:1.6;
+  }
+  .qr-actions a.secondary{background:transparent;color:var(--primary)}
+  .qr-actions a:hover{filter:brightness(1.12)}
+  @media (max-width:560px){
+    .qr-card{flex-direction:column;text-align:center}
+    .qr-card-text{min-width:0}
+    .qr-actions{justify-content:center}
+  }
+
 </style>
 </head>
 <body class="gate-closed">
@@ -3687,6 +3714,17 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
       <a href="#kafayat1">أوراق عمل — صف أول ثانوي (٤٠ سؤالاً)</a>
       <a href="#kafayat2">أوراق عمل — صف ثاني ثانوي (٣٤ سؤالاً)</a>
       <a href="#physics3">أوراق عمل — فيزياء صف ثالث ثانوي (٥٤ سؤالاً)</a>
+    </div>
+    <div class="qr-card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAuQAAALkAQMAAAB9arImAAAABlBMVEUuHxb///8PvfOLAAAC3klEQVR42u3dQWrkMBAF0GIuoPvfUjdwIHS6JVXJyWRoGNDzonGw8xbefMpSleN649GDTqfT6XQ6nU6n0+n0f9BjPdrj+nj2deHm6gL0P/HOg06n0+n0/02PJSDHP/t8y+dZr8N1A3judDqdTj82V7cV6eu+lLD3gFyl0+l0ulydS9Aekd4Dy1U6nU6n039Trz6XYff/K1fpdDqdTi9ydZuSyzJqvW/J+iqdTqfT6bHfD/yXPxmQq3Q6nU4/NFerYwrI+X3xpkrNXTyeO51Op9PPzNX+zNBNn01abm3j2eO+Pt8sV+l0Op1+cq5GaqdZJj+km5d21j6v18pVOp1Op5+bqzfFaEs7g+tqdo1Zz51Op9PpJ+bqKyrHmO1pt/AP5hhOwey50+l0Ov3MXL3bnpSGQ8RY0qa3xN4D0+l0Ol2u1guqqQT9wSz+UK/S6XQ6/excrSY/pOiN57vh5efa1bpylU6n0+mH1quR2mTS1Stl7Stcl9fC+mzodDqdfnautrlrtd3OYIr5lpa6cOQqnU6n04+vV+sP2MTcU9PHmNW/SqfT6XT6vl6NorFmui814EzRq3+VTqfT6XJ1zcu8Aenmm6ybZhu5SqfT6XS5Wu4MXorReFSk1UflzN2n0+l0ulxdN/ZG6p9ZQnPJ2mpDsXqVTqfT6Sfn6liHbvco5fnAVWeO9VU6nU6nq1f3U4GX/Ujx3b4l84HpdDqdrl4djrYbr18l55X6XPWv0ul0Ol29Whz39eqYydXgYPUqnU6n09WrY9E6rq/GvNy6KW4z4LnT6XQ6/cxcbUWpuum4qSYaVh+Lk6t0Op1OPzlXlxK0nqx/paupSpWrdDqdTperVZtM/ZnzMUOXppzmO3F0Op1Ol6tlrm7js/46XFW5ylU6nU6nn5ur1RzDm0H7V7FbKayv0ul0Ol2ubvYDX7uPsC6F7HKmz4ZOp9Pph+fqm45Op9PpdDqdTqfT6XT67/QPmqBZb/UtTIAAAAAASUVORK5CYII=" alt="باركود أوراق عمل فيزياء صف ثالث ثانوي — امسحه بكاميرا الجوال لفتح الأوراق مباشرة" width="820" height="820" loading="lazy">
+      <div class="qr-card-text">
+        <h3>باركود فيزياء صف ثالث ثانوي</h3>
+        <p>امسح الباركود بكاميرا الجوال، وتفتح لك أوراق عمل فيزياء صف ثالث ثانوي مباشرة على المنصة. يمكنك أيضاً تحميل صورة الباركود وطباعتها أو إرسالها للطلاب.</p>
+        <div class="qr-actions">
+          <a href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAuQAAALkAQMAAAB9arImAAAABlBMVEUuHxb///8PvfOLAAAC3klEQVR42u3dQWrkMBAF0GIuoPvfUjdwIHS6JVXJyWRoGNDzonGw8xbefMpSleN649GDTqfT6XQ6nU6n0+n0f9BjPdrj+nj2deHm6gL0P/HOg06n0+n0/02PJSDHP/t8y+dZr8N1A3judDqdTj82V7cV6eu+lLD3gFyl0+l0ulydS9Aekd4Dy1U6nU6n039Trz6XYff/K1fpdDqdTi9ydZuSyzJqvW/J+iqdTqfT6bHfD/yXPxmQq3Q6nU4/NFerYwrI+X3xpkrNXTyeO51Op9PPzNX+zNBNn01abm3j2eO+Pt8sV+l0Op1+cq5GaqdZJj+km5d21j6v18pVOp1Op5+bqzfFaEs7g+tqdo1Zz51Op9PpJ+bqKyrHmO1pt/AP5hhOwey50+l0Ov3MXL3bnpSGQ8RY0qa3xN4D0+l0Ol2u1guqqQT9wSz+UK/S6XQ6/excrSY/pOiN57vh5efa1bpylU6n0+mH1quR2mTS1Stl7Stcl9fC+mzodDqdfnautrlrtd3OYIr5lpa6cOQqnU6n04+vV+sP2MTcU9PHmNW/SqfT6XT6vl6NorFmui814EzRq3+VTqfT6XJ1zcu8Aenmm6ybZhu5SqfT6XS5Wu4MXorReFSk1UflzN2n0+l0ulxdN/ZG6p9ZQnPJ2mpDsXqVTqfT6Sfn6liHbvco5fnAVWeO9VU6nU6nq1f3U4GX/Ujx3b4l84HpdDqdrl4djrYbr18l55X6XPWv0ul0Ol29Whz39eqYydXgYPUqnU6n09WrY9E6rq/GvNy6KW4z4LnT6XQ6/cxcbUWpuum4qSYaVh+Lk6t0Op1OPzlXlxK0nqx/paupSpWrdDqdTperVZtM/ZnzMUOXppzmO3F0Op1Ol6tlrm7js/46XFW5ylU6nU6nn5ur1RzDm0H7V7FbKayv0ul0Ol2ubvYDX7uPsC6F7HKmz4ZOp9Pph+fqm45Op9PpdDqdTqfT6XT67/QPmqBZb/UtTIAAAAAASUVORK5CYII=" download="باركود-فيزياء-ثالث-ثانوي.png">تحميل الباركود</a>
+          <a class="secondary" href="#physics3">فتح أوراق الفيزياء</a>
+        </div>
+      </div>
     </div>
   </div>
 
