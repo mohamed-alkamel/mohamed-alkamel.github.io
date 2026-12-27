@@ -844,6 +844,24 @@
   .kaf-final.show{display:block; animation:rise .35s ease}
   .kaf-final .kaf-final-score{font-family:"Amiri",serif; font-size:1.7rem; font-weight:700; color:var(--heading); line-height:1.7}
   .kaf-final p{margin:4px 0 0; color:var(--muted); line-height:1.9; font-weight:600}
+  /* ---------- Worksheets: one question at a time ---------- */
+  .ws-hidden{display:none !important}
+  .ws-head{display:flex; align-items:center; margin:16px 0 4px; scroll-margin-top:175px}
+  .ws-counter{
+    background:var(--primary-soft); border:1px solid var(--line); border-radius:999px;
+    padding:6px 16px; font-weight:800; color:var(--heading); line-height:1.7;
+    font-variant-numeric:tabular-nums;
+  }
+  .ws-nav{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:18px}
+  .ws-next,.ws-restart{
+    display:inline-flex; align-items:center; gap:8px; border-radius:12px;
+    padding:12px 30px; font-size:1.05rem; font-weight:800; min-height:52px;
+    background:var(--primary); color:var(--primary-ink); border:1.5px solid var(--gold);
+  }
+  .ws-next:hover,.ws-restart:hover{filter:brightness(1.08)}
+  .ws-next:focus-visible,.ws-restart:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+  .ws-next[hidden],.ws-restart[hidden]{display:none !important}
+  @media (max-width:700px){ .ws-head{scroll-margin-top:245px} .ws-next,.ws-restart{width:100%; justify-content:center} }
   /* ---------- Worksheets (أوراق العمل): prominent in the top header + grade 1 ---------- */
   .worksheets-top{
     display:inline-flex; align-items:center; gap:7px; flex:none;
@@ -4172,7 +4190,7 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
     </div>
     <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="kaf1Progress"></div></div>
 
-    <p class="fq-instruction">الأسئلة مخلوطة الأنواع، وتظهر بترتيب مختلف في كل مرة تفتح فيها الورقة أو تضغط «إعادة الحل»، وعنوان النوعية ظاهر عند كل سؤال.</p>
+    <p class="fq-instruction">الأسئلة مخلوطة الأنواع، وتظهر بترتيب مختلف في كل مرة تفتح فيها الورقة أو تضغط «إعادة الحل»، وعنوان النوعية ظاهر عند كل سؤال. يظهر سؤال واحد فقط في كل مرة: أجب عنه وشاهد التصحيح، ثم اضغط «السؤال التالي» فيختفي ويظهر الذي بعده.</p>
     <div id="kaf1All"></div>
     <div id="kaf1Fill" style="display:none"></div>
     <div id="kaf1Mcq" style="display:none"></div>
@@ -4589,7 +4607,7 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
     </div>
     <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="kafProgress"></div></div>
 
-    <p class="fq-instruction">الأسئلة مخلوطة الأنواع، وتظهر بترتيب مختلف في كل مرة تفتح فيها الورقة أو تضغط «إعادة الحل»، وعنوان النوعية ظاهر عند كل سؤال.</p>
+    <p class="fq-instruction">الأسئلة مخلوطة الأنواع، وتظهر بترتيب مختلف في كل مرة تفتح فيها الورقة أو تضغط «إعادة الحل»، وعنوان النوعية ظاهر عند كل سؤال. يظهر سؤال واحد فقط في كل مرة: أجب عنه وشاهد التصحيح، ثم اضغط «السؤال التالي» فيختفي ويظهر الذي بعده.</p>
     <div id="kaf2All"></div>
     <div id="kafTf" style="display:none"></div>
     <div id="kafMcq" style="display:none"></div>
@@ -4891,7 +4909,7 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
       <button type="button" class="kaf-reset" id="physReset">إعادة الحل</button>
     </div>
     <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="physProgress"></div></div>
-    <p class="fq-instruction">الموجات والضوء والكهرباء والموائع: اختر أو اكتب إجابتك، ويظهر التصحيح والشرح فوراً، وفي النهاية درجتك من ١٠٦. الأسئلة مخلوطة الأنواع، وتظهر بترتيب مختلف في كل مرة تفتح فيها الورقة أو تضغط «إعادة الحل»، وعنوان النوعية ظاهر عند كل سؤال.</p>
+    <p class="fq-instruction">الموجات والضوء والكهرباء والموائع: اختر أو اكتب إجابتك، ويظهر التصحيح والشرح فوراً، وفي النهاية درجتك من ١٠٦. الأسئلة مخلوطة الأنواع، وتظهر بترتيب مختلف في كل مرة تفتح فيها الورقة أو تضغط «إعادة الحل»، وعنوان النوعية ظاهر عند كل سؤال. يظهر سؤال واحد فقط في كل مرة: أجب عنه وشاهد التصحيح، ثم اضغط «السؤال التالي» فيختفي ويظهر الذي بعده.</p>
     <p class="fq-instruction">المصطلحات: الانعكاس — التدفق الضوئي — الزمن الدوري — قوة التماسك — التأريض — الموجة المستعرضة — السعة — الحيود — الانكسار — التوتر السطحي — الخاصية الشعرية — الاستضاءة — الاستقطاب — المادة الموصلة — الكهرباء الساكنة — التردد</p>
     <p class="fq-instruction">خريطة المفاهيم: «الموجات» تتفرع إلى السرعة، والسعة ورمزها A، والتردد ورمزه f، والزمن الدوري، والطول الموجي ورمزه λ. أكمل الفراغات بالمصطلحات والرموز والوحدات والعلاقات. وفي خريطة الحيود: العلاقة λ = xd/L، حيث x المسافة بين الهدبين المضيئين المتتاليين، وd المسافة بين الشقين، وL بعد الشاشة عن الشقين؛ أكمل الفراغات الأخيرة بكلمة «زيادة» أو «تقليل».</p>
     <div id="physAll"></div>
@@ -5354,6 +5372,94 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
   });
   renderAll();
   update();
+})();
+</script>
+<script>
+/* أوراق العمل: سؤال واحد فقط في كل مرة — التالي لا يظهر إلا بعد إجابة الحالي
+   ومشاهدة تصحيحه، والسابق يختفي تماماً ولا رجوع إليه أثناء الحل. */
+(function(){
+  var CONFIG=[
+    {all:'kaf1All', reset:'kaf1Reset', final:'kaf1Final'},
+    {all:'kaf2All', reset:'kafReset',  final:'kafFinal'},
+    {all:'physAll', reset:'physReset', final:'physFinal'}
+  ];
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+  function isAnswered(item){
+    if(!item) return false;
+    /* اختيار: الخيارات تتعطل بعد الإجابة — كتابة/توصيل/مصطلح: زر التصحيح أو القائمة يتعطل.
+       تنبيه «اختر أولاً» لا يعطّل شيئاً، فلا يُحسب إجابة. */
+    return !!item.querySelector('.opt:disabled, .kaf-check:disabled, select:disabled');
+  }
+  function setup(cfg){
+    var all=document.getElementById(cfg.all);
+    var resetBtn=document.getElementById(cfg.reset);
+    var finalEl=document.getElementById(cfg.final);
+    if(!all||!resetBtn) return;
+    var idx=0, finished=false, items=[];
+    var head=document.createElement('div'); head.className='ws-head';
+    var counter=document.createElement('span'); counter.className='ws-counter';
+    counter.setAttribute('aria-live','polite');
+    head.appendChild(counter);
+    all.parentNode.insertBefore(head, all);
+    var nav=document.createElement('div'); nav.className='ws-nav';
+    var nextBtn=document.createElement('button');
+    nextBtn.type='button'; nextBtn.className='ws-next'; nextBtn.textContent='السؤال التالي';
+    nextBtn.hidden=true;
+    var restartBtn=document.createElement('button');
+    restartBtn.type='button'; restartBtn.className='ws-restart'; restartBtn.textContent='إعادة الحل';
+    restartBtn.hidden=true;
+    nav.appendChild(nextBtn); nav.appendChild(restartBtn);
+    all.parentNode.insertBefore(nav, all.nextSibling);
+    function collect(){
+      items=Array.prototype.filter.call(all.children, function(el){
+        return el.classList && el.classList.contains('fq-item');
+      });
+    }
+    function render(){
+      collect();
+      if(idx>items.length-1) idx=Math.max(items.length-1,0);
+      items.forEach(function(item,i){
+        item.classList.toggle('ws-hidden', finished || i!==idx);
+      });
+      counter.textContent=finished
+        ? 'انتهت الأسئلة — '+ar(items.length)+' من '+ar(items.length)
+        : 'السؤال '+ar(Math.min(idx+1,items.length))+' من '+ar(items.length);
+      nextBtn.hidden=finished || !isAnswered(items[idx]);
+      nextBtn.textContent=(idx>=items.length-1)?'عرض النتيجة النهائية':'السؤال التالي';
+      restartBtn.hidden=!finished;
+    }
+    function scrollToHead(){
+      var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      head.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    }
+    all.addEventListener('click', function(){
+      window.setTimeout(render,0);
+    });
+    nextBtn.addEventListener('click', function(){
+      collect();
+      if(finished || !isAnswered(items[idx])) return;
+      if(idx>=items.length-1){
+        finished=true; render();
+        if(finalEl){
+          var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          finalEl.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+        }
+      }else{
+        idx++; render(); scrollToHead();
+      }
+    });
+    restartBtn.addEventListener('click', function(){ resetBtn.click(); });
+    resetBtn.addEventListener('click', function(){
+      window.setTimeout(function(){ idx=0; finished=false; render(); },0);
+    });
+    /* إعادة الحل تعيد بناء الأسئلة وخلطها داخل الحاوية: نرجع للسؤال الأول */
+    if(window.MutationObserver){
+      new MutationObserver(function(){ idx=0; finished=false; render(); })
+        .observe(all,{childList:true});
+    }
+    render();
+  }
+  CONFIG.forEach(setup);
 })();
 </script>
 
