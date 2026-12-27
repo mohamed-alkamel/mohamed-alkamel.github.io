@@ -1204,6 +1204,42 @@
   .live-join-btn{font-family:inherit;cursor:pointer}
   .live-join-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
   .live-join-btn:disabled:hover{filter:none}
+  /* بدء الحصة من عند المعلم فقط: لوحة المعلم (رمز + كلمة سر) ولوحة الطالب (رمز فقط) */
+  .live-panels{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:780px;margin:0 auto}
+  @media (max-width:700px){.live-panels{grid-template-columns:1fr}}
+  .live-panel{
+    background:var(--surface-2);border:1.5px solid var(--line);border-radius:14px;
+    padding:20px 16px 18px;display:grid;gap:12px;justify-items:center;align-content:start;
+  }
+  .live-panel.teacher{border-color:color-mix(in srgb,#9c2b1e 55%,var(--line))}
+  .live-panel h3{margin:0;color:var(--heading);font-size:1.22rem;font-weight:800;line-height:1.7;display:flex;align-items:center;gap:8px}
+  .live-panel h3 svg{width:22px;height:22px;flex:none;color:#9c2b1e}
+  @media (prefers-color-scheme:dark){.live-panel h3 svg{color:#f0a08a}}
+  .live-card .live-panel-lead{margin:0;font-size:.97rem;max-width:320px}
+  .live-panel .live-code-form{width:100%}
+  .live-panel .live-code-input{background:var(--surface)}
+  .live-pass-input{
+    width:min(100%,340px);box-sizing:border-box;text-align:center;
+    font:inherit;font-size:1.15rem;font-weight:700;
+    color:var(--heading);background:var(--surface);
+    border:2px solid var(--gold);border-radius:14px;padding:12px 16px;min-height:56px;
+  }
+  .live-pass-input::placeholder{color:var(--muted);opacity:.55}
+  .live-pass-input:focus-visible{outline:3px solid #9c2b1e;outline-offset:2px}
+  .live-panel .live-join-btn{padding:12px 26px;font-size:1.08rem;min-height:54px}
+  .live-student-btn{background:var(--surface);color:#9c2b1e;border-color:#9c2b1e;box-shadow:none}
+  @media (prefers-color-scheme:dark){.live-student-btn{color:#f0a08a;border-color:#f0a08a}}
+  .live-card .live-error{margin:0;font-size:.95rem;color:#9c2b1e;max-width:340px}
+  @media (prefers-color-scheme:dark){.live-card .live-error{color:#f0a08a}}
+  .live-error:empty{display:none}
+  .live-open-link{
+    display:inline-flex;align-items:center;justify-content:center;
+    background:#9c2b1e;color:#fff6e3;border:2px solid var(--gold);border-radius:999px;
+    padding:12px 26px;font-size:1.08rem;font-weight:800;line-height:1.6;min-height:54px;
+    text-decoration:none;
+  }
+  .live-open-link:hover{filter:brightness(1.12)}
+  .live-open-link[hidden]{display:none}
   .share-guide{
     max-width:640px;margin:22px auto 0;text-align:start;
     background:var(--surface-2);border:1.5px solid var(--line);border-radius:14px;
@@ -1315,7 +1351,7 @@
       </div>
       <div class="hero-live">
         <span class="hw-label">الحصص المباشرة:</span>
-        <button type="button" data-enter-target="live">ادخل رمز الحصة وابدأ</button>
+        <button type="button" data-enter-target="live">افتح قسم الحصص المباشرة</button>
       </div>
       <span class="free-enter-note">دخول مجاني للطلاب — بدون حساب، اضغط وتفتح لك الأقسام والأسئلة مباشرة</span>
       <div class="hero-contact">
@@ -1426,8 +1462,8 @@
       <article class="platform-card live">
         <span class="platform-no">٥</span>
         <h3>الحصص المباشرة</h3>
-        <p>حصص مباشرة مع الأستاذ محمد كامل: المعلم يبعت رمز الحصة للطلاب، وكل واحد يكتبه هنا فيدخلوا نفس الحصة في نفس الوقت.</p>
-        <span class="platform-meta">الدخول برمز الحصة</span>
+        <p>حصص مباشرة مع الأستاذ محمد كامل: المعلم يبدأ الحصة الأول ويبعت رمزها للطلاب، والطالب يدخل بنفس الرمز.</p>
+        <span class="platform-meta">البدء من عند المعلم فقط</span>
         <div class="platform-actions">
           <button type="button" data-enter-target="live">ادخل قسم الحصص المباشرة</button>
         </div>
@@ -3933,20 +3969,41 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
   <div class="section-head" id="live">
     <span class="division-label live">القسم الخامس — الحصص المباشرة</span>
     <h2>الحصص المباشرة</h2>
-    <p>حصص مباشرة مع الأستاذ محمد كامل برمز حصة: شرح وحل أسئلة ورد على استفسارات الطلاب مباشرة، وبدون وقت محدد وبدون حساب.</p>
+    <p>حصص مباشرة مع الأستاذ محمد كامل: شرح وحل أسئلة ورد على استفسارات الطلاب مباشرة، وبدون وقت محدد. المعلم يبدأ الحصة الأول ويبعت رمزها للطلاب، والطالب يدخل بنفس الرمز.</p>
   </div>
 
   <section class="live-card" aria-label="الدخول إلى الحصة المباشرة">
     <span class="live-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span>
-    <span class="live-status is-live" id="liveStatus"><span class="live-dot" aria-hidden="true"></span><span id="liveStatusText">اكتب رمز الحصة للبدء</span></span>
-    <p>المعلم يختار أرقاماً ويبعتها للطلاب، وكل واحد — المعلم والطالب — يكتب نفس الأرقام هنا ويضغط «بدء الحصة» فيدخلوا نفس الحصة في نفس الوقت. ستفتح الحصة في تبويب جديد: اكتب اسمك واضغط «انضم للمُلتقى» واسمح بالكاميرا والمايكروفون عند الطلب.</p>
-    <form class="live-code-form" id="liveCodeForm" novalidate>
-      <label class="live-code-label" for="liveCodeInput">رمز الحصة</label>
-      <input class="live-code-input" id="liveCodeInput" type="text" inputmode="numeric" autocomplete="off" placeholder="0000" maxlength="10" aria-describedby="liveCodeHint" dir="ltr">
-      <p class="live-code-hint" id="liveCodeHint">أرقام فقط، 4 أرقام على الأقل — نفس الأرقام اللي بعتها المعلم.</p>
-      <button class="live-join-btn" id="liveJoinBtn" type="submit" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span id="liveJoinText">بدء الحصة</span></button>
-    </form>
-    <p class="live-note">الدخول من المتصفح مباشرة، بدون تثبيت برامج وبدون حساب.</p>
+    <span class="live-status is-live"><span class="live-dot" aria-hidden="true"></span>بدء الحصة من عند المعلم فقط</span>
+    <p>المعلم يبدأ الحصة الأول ويبعت رمزها للطلاب، والطالب يدخل بنفس الرمز. ستفتح الحصة في تبويب جديد: اكتب اسمك واضغط «انضم للمُلتقى» واسمح بالكاميرا والمايكروفون عند الطلب.</p>
+    <div class="live-panels">
+      <div class="live-panel teacher">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>المعلم</h3>
+        <p class="live-panel-lead">اكتب رمز الحصة وكلمة سر المعلم، واضغط «بدء الحصة»، وبعدين ابعت الرمز للطلاب.</p>
+        <form class="live-code-form" id="liveTeacherForm" novalidate>
+          <label class="live-code-label" for="liveTeacherCode">رمز الحصة</label>
+          <input class="live-code-input" id="liveTeacherCode" type="text" inputmode="numeric" autocomplete="off" placeholder="0000" maxlength="10" aria-describedby="liveTeacherHint" dir="ltr">
+          <p class="live-code-hint" id="liveTeacherHint">أرقام فقط، 4 أرقام على الأقل — اخترها وابعتها للطلاب.</p>
+          <label class="live-code-label" for="liveTeacherPass">كلمة سر المعلم</label>
+          <input class="live-pass-input" id="liveTeacherPass" type="password" autocomplete="current-password" placeholder="نفس كلمة سر دخول المعلم">
+          <button class="live-join-btn" id="liveTeacherBtn" type="submit" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span>بدء الحصة (للمعلم)</span></button>
+          <p class="live-error" id="liveTeacherError" aria-live="polite"></p>
+          <a class="live-open-link" id="liveTeacherOpen" href="#" target="_blank" rel="noopener" hidden>اضغط هنا لفتح الحصة</a>
+        </form>
+      </div>
+      <div class="live-panel student">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>الطالب</h3>
+        <p class="live-panel-lead">اكتب رمز الحصة اللي بعته المعلم، واضغط «دخول الطالب».</p>
+        <form class="live-code-form" id="liveStudentForm" novalidate>
+          <label class="live-code-label" for="liveStudentCode">رمز الحصة</label>
+          <input class="live-code-input" id="liveStudentCode" type="text" inputmode="numeric" autocomplete="off" placeholder="0000" maxlength="10" aria-describedby="liveStudentHint" dir="ltr">
+          <p class="live-code-hint" id="liveStudentHint">أرقام فقط، 4 أرقام على الأقل — نفس الأرقام اللي بعتها المعلم.</p>
+          <button class="live-join-btn live-student-btn" id="liveStudentBtn" type="submit" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span>دخول الطالب</span></button>
+          <a class="live-open-link" id="liveStudentOpen" href="#" target="_blank" rel="noopener" hidden>اضغط هنا لدخول الحصة</a>
+        </form>
+      </div>
+    </div>
+    <p class="live-note">الحصة تفتح من المتصفح مباشرة، بدون تثبيت برامج. الطالب يدخل بالرمز فقط، من غير حساب.</p>
     <div class="share-guide" aria-label="شرح مشاركة الشاشة للمعلم">
       <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/><path d="M12 12V6"/><path d="m9 9 3-3 3 3"/></svg>مشاركة الشاشة للمعلم</h3>
       <p class="share-lead">بعد الدخول إلى الحصة، شارك شاشتك مع الطلاب من داخل نافذة الاجتماع:</p>
@@ -3959,16 +4016,12 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
     </div>
   </section>
 <script>
-/* الحصص المباشرة برمز: المعلم يختار أرقاماً ويبعتها للطلاب،
-   وكل من يكتب نفس الرمز يدخل نفس غرفة الاجتماع في نفس الوقت:
-   https://meet.ffmuc.net/alkamel-live-{الرمز} */
+/* الحصص المباشرة: بدء الحصة من عند المعلم فقط.
+   المعلم يكتب رمز الحصة + كلمة سر المعلم نفسها المستخدمة في «دخول المعلم»
+   (نفس آلية التحقق الحالية: verifyPassword على القيمة المحفوظة على هذا الجهاز)،
+   فإذا صحّت فتحت غرفته ويبعت الرمز للطلاب. الطالب يكتب الرمز فقط
+   ويدخل نفس الغرفة: https://meet.ffmuc.net/alkamel-live-{الرمز} */
 (function(){
-  var form = document.getElementById("liveCodeForm");
-  var input = document.getElementById("liveCodeInput");
-  var btn = document.getElementById("liveJoinBtn");
-  var statusText = document.getElementById("liveStatusText");
-  var hint = document.getElementById("liveCodeHint");
-  if (!form || !input || !btn) return;
   function normalize(v){
     return String(v || "")
       .replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
@@ -3976,25 +4029,90 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
       .replace(/[^0-9]/g, "")
       .slice(0, 10);
   }
-  function sync(){
-    var code = normalize(input.value);
-    if (input.value !== code) input.value = code;
-    var ok = code.length >= 4;
-    btn.disabled = !ok;
-    if (statusText) statusText.textContent = ok ? "جاهز — اضغط «بدء الحصة»" : "اكتب رمز الحصة للبدء";
-    if (hint) hint.textContent = ok
-      ? "من يدخل نفس الرمز (" + code + ") يبقى معك في نفس الحصة."
-      : "أرقام فقط، 4 أرقام على الأقل — نفس الأرقام اللي بعتها المعلم.";
-    return code;
+  function roomUrl(code){ return "https://meet.ffmuc.net/alkamel-live-" + code; }
+  function openRoom(code, fallback){
+    var win = window.open(roomUrl(code), "_blank", "noopener");
+    if (fallback){
+      if (!win){ fallback.href = roomUrl(code); fallback.hidden = false; }
+      else fallback.hidden = true;
+    }
   }
-  input.addEventListener("input", sync);
-  form.addEventListener("submit", function(ev){
-    ev.preventDefault();
-    var code = sync();
-    if (code.length < 4) { input.focus(); return; }
-    window.open("https://meet.ffmuc.net/alkamel-live-" + code, "_blank", "noopener");
-  });
-  sync();
+  function wireCode(input, btn, hint, readyHint, idleHint, extraOk){
+    function sync(){
+      var code = normalize(input.value);
+      if (input.value !== code) input.value = code;
+      btn.disabled = !(code.length >= 4 && (!extraOk || extraOk()));
+      if (hint) hint.textContent = code.length >= 4 ? readyHint(code) : idleHint;
+      return code;
+    }
+    input.addEventListener("input", sync);
+    return sync;
+  }
+
+  /* الطالب: رمز الحصة فقط، يدخل نفس غرفة المعلم */
+  var sForm = document.getElementById("liveStudentForm");
+  var sCode = document.getElementById("liveStudentCode");
+  var sBtn = document.getElementById("liveStudentBtn");
+  if (sForm && sCode && sBtn){
+    var sSync = wireCode(sCode, sBtn, document.getElementById("liveStudentHint"),
+      function(code){ return "هتدخل الحصة بالرمز (" + code + ") اللي بعته المعلم."; },
+      "أرقام فقط، 4 أرقام على الأقل — نفس الأرقام اللي بعتها المعلم.", null);
+    sForm.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var code = sSync();
+      if (code.length < 4){ sCode.focus(); return; }
+      openRoom(code, document.getElementById("liveStudentOpen"));
+    });
+    sSync();
+  }
+
+  /* المعلم: رمز الحصة + كلمة سر المعلم، ولا تفتح الغرفة إلا بعد التحقق */
+  var tForm = document.getElementById("liveTeacherForm");
+  var tCode = document.getElementById("liveTeacherCode");
+  var tPass = document.getElementById("liveTeacherPass");
+  var tBtn = document.getElementById("liveTeacherBtn");
+  var tError = document.getElementById("liveTeacherError");
+  if (tForm && tCode && tPass && tBtn){
+    var tSync = wireCode(tCode, tBtn, document.getElementById("liveTeacherHint"),
+      function(code){ return "هتبدأ الحصة بالرمز (" + code + ") — ابعته للطلاب عشان يدخلوا معاك."; },
+      "أرقام فقط، 4 أرقام على الأقل — اخترها وابعتها للطلاب.",
+      function(){ return tPass.value.length > 0; });
+    tPass.addEventListener("input", tSync);
+    tForm.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var code = tSync();
+      if (code.length < 4){ tCode.focus(); return; }
+      if (!tPass.value){ tPass.focus(); return; }
+      if (tError) tError.textContent = "";
+      if (typeof verifyPassword !== "function" || typeof lsGet !== "function" ||
+          typeof ADMIN_CODE_KEY === "undefined"){
+        if (tError) tError.textContent = "تعذر التحقق من كلمة السر الآن. حدّث الصفحة وجرّب تاني.";
+        return;
+      }
+      var stored = lsGet(ADMIN_CODE_KEY);
+      if (!stored){
+        if (tError) tError.textContent = "لسه ما فيش كلمة سر معلم محفوظة على الجهاز ده. افتح «دخول المعلم» من فوق وحط كلمة سرك أول مرة، وبعدين ارجع ابدأ الحصة من هنا بنفس كلمة السر.";
+        return;
+      }
+      tBtn.disabled = true;
+      verifyPassword(tPass.value, stored).then(function(ok){
+        if (!ok){
+          tSync();
+          if (tError) tError.textContent = "كلمة سر المعلم غير صحيحة. اكتب نفس كلمة سر «دخول المعلم» وجرّب تاني.";
+          tPass.focus();
+          tPass.select();
+          return;
+        }
+        tPass.value = "";
+        tSync();
+        openRoom(code, document.getElementById("liveTeacherOpen"));
+      }).catch(function(){
+        tSync();
+        if (tError) tError.textContent = "تعذر التحقق من كلمة السر الآن. جرّب تاني.";
+      });
+    });
+    tSync();
+  }
 })();
 </script>
 
