@@ -1443,6 +1443,57 @@
   body[data-view="kafayat"] main.wrap > .live-card,
   body[data-view="kafayat"] main.wrap > #kafayat,
   body[data-view="kafayat"] main.wrap > #physics3{display:none !important}
+  /* أوراق العمل: بطاقات اختيار منفصلة أولاً، والضغط على بطاقة يعرض ورقتها وحدها
+     ويخفي باقي الأوراق تماماً — لا تظهر ورقتان مفتوحتان تحت بعضهما أبداً */
+  body[data-view="worksheets"] main.wrap > #kafayat1,
+  body[data-view="worksheets"] main.wrap > #kafayat2,
+  body[data-view="worksheets"] main.wrap > #physics3,
+  body[data-view="kafayat"] main.wrap > #kafayat1,
+  body[data-view="kafayat"] main.wrap > #kafayat2{display:none !important}
+  body[data-view="worksheets"][data-sheet="kafayat1"] main.wrap > #kafayat1,
+  body[data-view="worksheets"][data-sheet="kafayat2"] main.wrap > #kafayat2,
+  body[data-view="worksheets"][data-sheet="physics3"] main.wrap > #physics3,
+  body[data-view="kafayat"][data-sheet="kafayat1"] main.wrap > #kafayat1,
+  body[data-view="kafayat"][data-sheet="kafayat2"] main.wrap > #kafayat2{display:block !important}
+  body[data-view="worksheets"][data-sheet="kafayat1"] main.wrap > #kafayat,
+  body[data-view="worksheets"][data-sheet="kafayat2"] main.wrap > #kafayat,
+  body[data-view="worksheets"][data-sheet="physics3"] main.wrap > #kafayat,
+  body[data-view="kafayat"][data-sheet="kafayat1"] main.wrap > #kafayatSubject,
+  body[data-view="kafayat"][data-sheet="kafayat2"] main.wrap > #kafayatSubject{display:none !important}
+  .ws-picker{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:16px}
+  .ws-picker.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ws-pick-card{
+    display:flex; flex-direction:column; align-items:flex-start; gap:10px;
+    background:var(--surface); color:var(--ink); text-decoration:none;
+    border:1.5px solid var(--line); border-radius:16px; padding:20px 18px;
+    box-shadow:var(--shadow); min-height:150px;
+  }
+  .ws-pick-card:hover{border-color:var(--gold); background:var(--primary-soft)}
+  .ws-pick-card:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+  .ws-pick-no{
+    display:grid; place-items:center; width:38px; height:38px; border-radius:50%;
+    background:var(--primary); color:var(--primary-ink);
+    border:1.5px solid var(--gold); font-weight:800; font-size:1.05rem; line-height:1;
+  }
+  .ws-pick-card strong{font-size:1.22rem; line-height:1.7; color:var(--heading)}
+  .ws-pick-count{
+    background:var(--accent-soft); color:var(--heading); border:1px solid var(--line);
+    border-radius:999px; padding:4px 14px; font-weight:800; line-height:1.7;
+  }
+  .ws-pick-open{margin-top:auto; font-weight:800; color:var(--accent)}
+  @media (max-width:700px){
+    .ws-picker,.ws-picker.two{grid-template-columns:1fr}
+    .ws-pick-card{min-height:0}
+  }
+  .ws-back{
+    display:inline-flex; align-items:center; gap:8px; margin-bottom:16px;
+    background:var(--surface); color:var(--heading);
+    border:1.5px solid var(--gold); border-radius:999px;
+    padding:9px 20px; font-size:1rem; font-weight:800; min-height:48px;
+  }
+  .ws-back:hover{background:var(--primary-soft)}
+  .ws-back:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+  .ws-back svg{width:17px; height:17px; flex:none}
   /* الشاشة الرئيسية: الترحيب والصور على اليمين مرتبين فوق بعض بمساحات واضحة */
   .intro{text-align:start; padding:24px 26px 0; margin-top:18px}
   .intro-top{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px}
@@ -1672,7 +1723,7 @@
 </style>
 <link rel="canonical" href="https://mohamed-alkamel.github.io/">
 </head>
-<body class="gate-closed" data-view="home">
+<body class="gate-closed" data-view="home" data-sheet="none">
 
 <div class="print-blocked" aria-hidden="true">الطباعة غير متاحة في منصة الكامل</div>
 
@@ -4376,25 +4427,53 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
   <div class="section-head" id="kafayat">
     <span class="division-label">القسم الأول — أوراق العمل</span>
     <h2>أوراق العمل</h2>
-    <div class="kaf-grade-links">
-      <a href="#kafayat1">أوراق عمل — صف أول ثانوي (٦٥ سؤالاً)</a>
-      <a href="#kafayat2">أوراق عمل — صف ثاني ثانوي (٤٩ سؤالاً)</a>
-      <a href="#physics3">أوراق عمل — فيزياء صف ثالث ثانوي (١٠٦ أسئلة)</a>
+    <p>اختر ورقتك: اضغط بطاقة واحدة، وتظهر ورقتها فقط.</p>
+    <div class="ws-picker">
+      <a class="ws-pick-card" href="#kafayat1" data-ws-open="kafayat1">
+        <span class="ws-pick-no" aria-hidden="true">١</span>
+        <strong>أوراق عمل كفايات — أول ثانوي</strong>
+        <span class="ws-pick-count">٦٥ سؤالاً</span>
+        <span class="ws-pick-open">افتح الورقة ←</span>
+      </a>
+      <a class="ws-pick-card" href="#kafayat2" data-ws-open="kafayat2">
+        <span class="ws-pick-no" aria-hidden="true">٢</span>
+        <strong>أوراق عمل كفايات — ثاني ثانوي</strong>
+        <span class="ws-pick-count">٤٩ سؤالاً</span>
+        <span class="ws-pick-open">افتح الورقة ←</span>
+      </a>
+      <a class="ws-pick-card" href="#physics3" data-ws-open="physics3">
+        <span class="ws-pick-no" aria-hidden="true">٣</span>
+        <strong>أوراق عمل فيزياء — ثالث ثانوي</strong>
+        <span class="ws-pick-count">١٠٦ أسئلة</span>
+        <span class="ws-pick-open">افتح الورقة ←</span>
+      </a>
     </div>
   </div>
 
   <div class="section-head" id="kafayatSubject">
     <span class="division-label kafayat">القسم الثاني — مادة الكفايات</span>
     <h2>مادة الكفايات اللغوية</h2>
-    <div class="kaf-grade-links">
-      <a href="#kafayat1">مادة الكفايات — صف أول ثانوي (٦٥ سؤالاً)</a>
-      <a href="#kafayat2">مادة الكفايات — صف ثاني ثانوي (٤٩ سؤالاً)</a>
+    <p>اختر صفك: اضغط بطاقة واحدة، وتظهر ورقتها فقط.</p>
+    <div class="ws-picker two">
+      <a class="ws-pick-card" href="#kafayat1" data-ws-open="kafayat1">
+        <span class="ws-pick-no" aria-hidden="true">١</span>
+        <strong>مادة الكفايات اللغوية — أول ثانوي</strong>
+        <span class="ws-pick-count">٦٥ سؤالاً</span>
+        <span class="ws-pick-open">افتح الورقة ←</span>
+      </a>
+      <a class="ws-pick-card" href="#kafayat2" data-ws-open="kafayat2">
+        <span class="ws-pick-no" aria-hidden="true">٢</span>
+        <strong>مادة الكفايات اللغوية — ثاني ثانوي</strong>
+        <span class="ws-pick-count">٤٩ سؤالاً</span>
+        <span class="ws-pick-open">افتح الورقة ←</span>
+      </a>
     </div>
   </div>
 
-  <section class="card kaf-card" id="kafayat1" aria-label="أوراق عمل الكفايات اللغوية صف أول ثانوي">
+  <section class="card kaf-card" id="kafayat1" aria-label="أوراق عمل كفايات — أول ثانوي">
+    <button type="button" class="ws-back" data-ws-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>اختيار ورقة عمل أخرى</button>
     <div class="kaf-top">
-      <h3>أوراق عمل — أول ثانوي</h3>
+      <h3>أوراق عمل كفايات — أول ثانوي</h3>
       <span class="kaf-score" id="kaf1Score">أجبت عن ٠ من ٦٥</span>
       <button type="button" class="kaf-reset" id="kaf1Reset">إعادة الحل</button>
     </div>
@@ -4808,9 +4887,10 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
 })();
 </script>
 
-  <section class="card kaf-card" id="kafayat2" aria-label="أوراق عمل كفايات صف ثاني ثانوي">
+  <section class="card kaf-card" id="kafayat2" aria-label="أوراق عمل كفايات — ثاني ثانوي">
+    <button type="button" class="ws-back" data-ws-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>اختيار ورقة عمل أخرى</button>
     <div class="kaf-top">
-      <h3>أوراق عمل — ثاني ثانوي</h3>
+      <h3>أوراق عمل كفايات — ثاني ثانوي</h3>
       <span class="kaf-score" id="kafScore">أجبت عن ٠ من ٤٩</span>
       <button type="button" class="kaf-reset" id="kafReset">إعادة الحل</button>
     </div>
@@ -5110,9 +5190,10 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
 </script>
 
 
-  <section class="card kaf-card" id="physics3" aria-label="أوراق عمل فيزياء صف ثالث ثانوي">
+  <section class="card kaf-card" id="physics3" aria-label="أوراق عمل فيزياء — ثالث ثانوي">
+    <button type="button" class="ws-back" data-ws-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>اختيار ورقة عمل أخرى</button>
     <div class="kaf-top">
-      <h3>أوراق عمل — فيزياء صف ثالث ثانوي</h3>
+      <h3>أوراق عمل فيزياء — ثالث ثانوي</h3>
       <span class="kaf-score" id="physScore">أجبت عن ٠ من ١٠٦</span>
       <button type="button" class="kaf-reset" id="physReset">إعادة الحل</button>
     </div>
@@ -9661,6 +9742,12 @@ startGroup("analogy", 0);
       else btn.removeAttribute('aria-current');
     });
   }
+  /* أوراق العمل: لا تُفتح إلا الورقة المطلوبة وحدها، وباقي الأوراق مخفية تماماً.
+     data-sheet="none" يعني شاشة بطاقات الاختيار من غير أي ورقة مفتوحة. */
+  var SHEETS={kafayat1:true, kafayat2:true, physics3:true};
+  function setSheet(id){
+    document.body.setAttribute('data-sheet', SHEETS[id] ? id : 'none');
+  }
   function setView(view){
     if(!view) view='home';
     document.body.setAttribute('data-view', view);
@@ -9675,6 +9762,7 @@ startGroup("analogy", 0);
   Array.prototype.forEach.call(document.querySelectorAll('.side-btn'), function(btn){
     btn.addEventListener('click', function(){
       var view=btn.getAttribute('data-view-target');
+      setSheet('none');
       setView(view);
       var targetId=view==='verbal'?'sections':(view==='kami'?'kami':null);
       var t=targetId&&document.getElementById(targetId);
@@ -9685,10 +9773,21 @@ startGroup("analogy", 0);
   /* أي زر قسم موجود في المنصة يبدّل العرض أولاً، ثم يكمل سلوكه الأصلي في التمرير إليه */
   document.addEventListener('click', function(e){
     var el=e.target&&e.target.closest
-      ? e.target.closest('[data-enter-target],a[href^="#"],#freeEnterBtn,#watchQuestionsBtn,#install-top-btn')
+      ? e.target.closest('[data-ws-back],[data-enter-target],a[href^="#"],#freeEnterBtn,#watchQuestionsBtn,#install-top-btn')
       : null;
     if(!el) return;
+    if(el.hasAttribute('data-ws-back')){
+      /* رجوع لبطاقات الاختيار: تُقفل الورقة المفتوحة ولا تظهر أي ورقة */
+      e.preventDefault();
+      setSheet('none');
+      var headId=document.body.getAttribute('data-view')==='kafayat' ? 'kafayatSubject' : 'kafayat';
+      try{ window.history.replaceState(null,'','#'+headId); }catch(err){}
+      var head=document.getElementById(headId);
+      if(head) head.scrollIntoView({behavior:reduced()?'auto':'smooth', block:'start'});
+      return;
+    }
     if(el.id==='freeEnterBtn'||el.id==='watchQuestionsBtn'||el.id==='install-top-btn'){
+      setSheet('none');
       setView('home'); return;
     }
     var target=el.getAttribute('data-enter-target');
@@ -9696,6 +9795,8 @@ startGroup("analogy", 0);
       var view=TARGET_VIEW[target]||'home';
       if((target==='kafayat1'||target==='kafayat2')&&el.closest('.platform-card.kafayat-subject,.hero-kafayat')) view='kafayat';
       setView(view);
+      /* زر ورقة بعينها يفتحها وحدها، وزر «أوراق العمل» يفتح بطاقات الاختيار فقط */
+      setSheet(SHEETS[target] ? target : 'none');
       return;
     }
     var href=el.getAttribute('href')||'';
@@ -9704,6 +9805,7 @@ startGroup("analogy", 0);
     if(!id||id==='admin') return;
     if(id==='top'){
       e.preventDefault();
+      setSheet('none');
       setView('home');
       window.scrollTo({top:0, behavior:reduced()?'auto':'smooth'});
       return;
@@ -9712,6 +9814,8 @@ startGroup("analogy", 0);
     if(!v) return;
     if((id==='kafayat1'||id==='kafayat2')&&el.closest('#kafayatSubject')) v='kafayat';
     setView(v);
+    /* بطاقة ورقة تفتح ورقتها وحدها وتخفي الباقي، ورابط القسم يرجع للبطاقات */
+    setSheet(SHEETS[id] ? id : 'none');
   }, true);
   function fromHash(scroll){
     var id=(window.location.hash||'').replace('#','');
@@ -9719,8 +9823,9 @@ startGroup("analogy", 0);
     var v=TARGET_VIEW[id];
     if(!v) return;
     var cur=document.body.getAttribute('data-view');
-    if((id==='kafayat1'||id==='kafayat2')&&(cur==='kafayat'||cur==='worksheets')) return;
+    if((id==='kafayat1'||id==='kafayat2')&&cur==='kafayat') v='kafayat';
     setView(v);
+    setSheet(SHEETS[id] ? id : 'none');
     if(scroll){
       var t=document.getElementById(id);
       if(t) t.scrollIntoView({block:'start'});
