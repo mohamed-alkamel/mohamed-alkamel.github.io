@@ -1190,6 +1190,35 @@
   .live-join-btn:hover{filter:brightness(1.12)}
   .live-join-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   .live-card .live-note{margin:16px auto 0;font-size:.95rem}
+  .share-guide{
+    max-width:640px;margin:22px auto 0;text-align:start;
+    background:var(--surface-2);border:1.5px solid var(--line);border-radius:14px;
+    padding:18px 20px 14px;
+  }
+  .share-guide h3{
+    display:flex;align-items:center;gap:10px;margin:0 0 6px;
+    color:var(--heading);font-size:1.15rem;font-weight:800;line-height:1.7;
+  }
+  .share-guide h3 svg{width:26px;height:26px;flex:none;color:#9c2b1e}
+  @media (prefers-color-scheme:dark){.share-guide h3 svg{color:#f0a08a}}
+  .live-card .share-lead{margin:0 0 12px;max-width:none;font-size:.98rem}
+  .share-steps{list-style:none;counter-reset:share-step;margin:0;padding:0;display:grid;gap:10px}
+  .share-steps li{
+    counter-increment:share-step;position:relative;
+    padding-inline-start:42px;color:var(--ink);font-weight:600;line-height:1.9;
+  }
+  .share-steps li::before{
+    content:counter(share-step);position:absolute;inset-inline-start:0;top:2px;
+    width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    background:#9c2b1e;color:#fff6e3;font-weight:800;font-size:.95rem;line-height:1;
+  }
+  .share-steps strong{color:var(--heading)}
+  .share-ico-demo{
+    display:inline-grid;place-items:center;vertical-align:middle;
+    width:36px;height:36px;margin:0 2px;border-radius:50%;
+    background:#2b2b2b;color:#ffffff;
+  }
+  .share-ico-demo svg{width:19px;height:19px}
 
   /* منع نسخ نصوص المنصة والأسئلة، مع بقاء حقول الإدخال والتحرير طبيعية */
   body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -3899,6 +3928,16 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
     <p>اضغط «بدء الحصة» للدخول إلى غرفة الاجتماع، وستفتح لك في تبويب جديد. اكتب اسمك واضغط «انضم للمُلتقى» واسمح بالكاميرا والمايكروفون عند الطلب، وادخل في أي وقت — الرابط مفتوح بدون وقت محدد وبدون حساب.</p>
     <a class="live-join-btn" id="liveJoinBtn" href="https://meet.ffmuc.net/alkamel-live-classes" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span id="liveJoinText">بدء الحصة</span></a>
     <p class="live-note">الدخول من المتصفح مباشرة، بدون تثبيت برامج.</p>
+    <div class="share-guide" aria-label="شرح مشاركة الشاشة للمعلم">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/><path d="M12 12V6"/><path d="m9 9 3-3 3 3"/></svg>مشاركة الشاشة للمعلم</h3>
+      <p class="share-lead">بعد الدخول إلى الحصة، شارك شاشتك مع الطلاب من داخل نافذة الاجتماع:</p>
+      <ol class="share-steps">
+        <li>اضغط أيقونة مشاركة الشاشة <span class="share-ico-demo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4"/><path d="M8 21h8"/><path d="M12 12V6"/><path d="m9 9 3-3 3 3"/></svg></span> (شاشة صغيرة بسهم) في شريط الأدوات أسفل نافذة الاجتماع.</li>
+        <li>اختر ما تريد عرضه: <strong>الشاشة كاملة</strong> أو <strong>نافذة البرنامج</strong> أو <strong>تبويب المتصفح</strong>.</li>
+        <li>اضغط <strong>مشاركة / Share</strong>، وستظهر شاشتك عند الطلاب مباشرة.</li>
+        <li>لإيقاف المشاركة اضغط نفس الأيقونة مرة ثانية.</li>
+      </ol>
+    </div>
   </section>
 <script>
 /* رابط غرفة اجتماع الحصص المباشرة: غرفة مفتوحة دائمة على Jitsi Meet،
