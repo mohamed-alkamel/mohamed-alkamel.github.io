@@ -1232,6 +1232,7 @@
   .live-card .live-error{margin:0;font-size:.95rem;color:#9c2b1e;max-width:340px}
   @media (prefers-color-scheme:dark){.live-card .live-error{color:#f0a08a}}
   .live-error:empty{display:none}
+  .live-error a{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
   .live-open-link{
     display:inline-flex;align-items:center;justify-content:center;
     background:#9c2b1e;color:#fff6e3;border:2px solid var(--gold);border-radius:999px;
@@ -3979,7 +3980,7 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
     <div class="live-panels">
       <div class="live-panel teacher">
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>المعلم</h3>
-        <p class="live-panel-lead">اكتب رمز الحصة وكلمة سر المعلم، واضغط «بدء الحصة»، وبعدين ابعت الرمز للطلاب.</p>
+        <p class="live-panel-lead">اكتب رمز الحصة وكلمة سر المعلم الجديدة (نفس كلمة سر «دخول المعلم»)، واضغط «بدء الحصة»، وبعدين ابعت الرمز للطلاب.</p>
         <form class="live-code-form" id="liveTeacherForm" novalidate>
           <label class="live-code-label" for="liveTeacherCode">رمز الحصة</label>
           <input class="live-code-input" id="liveTeacherCode" type="text" inputmode="numeric" autocomplete="off" placeholder="0000" maxlength="10" aria-describedby="liveTeacherHint" dir="ltr">
@@ -4073,11 +4074,26 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
   var tBtn = document.getElementById("liveTeacherBtn");
   var tError = document.getElementById("liveTeacherError");
   if (tForm && tCode && tPass && tBtn){
+    /* قبل وضع كلمة السر الجديدة: وجّه المعلم لوضعها من «دخول المعلم» أولاً */
+    function showNoPassword(){
+      if (tError) tError.innerHTML = "لسه ما حطيتش كلمة سر المعلم الجديدة على الجهاز ده. افتح <a href=\"#admin\">دخول المعلم</a> من فوق وحط كلمة سر جديدة من اختيارك أولاً، وبعدين ارجع هنا وابدأ الحصة بنفس كلمة السر.";
+    }
+    function hasTeacherPassword(){
+      return typeof lsGet === "function" && typeof ADMIN_CODE_KEY !== "undefined" &&
+        !!lsGet(ADMIN_CODE_KEY);
+    }
+    /* هذا السكربت يعمل قبل تعريف مفتاح كلمة السر، فالتحقق عند اكتمال الصفحة */
+    document.addEventListener("DOMContentLoaded", function(){
+      if (!hasTeacherPassword()) showNoPassword();
+    });
     var tSync = wireCode(tCode, tBtn, document.getElementById("liveTeacherHint"),
       function(code){ return "هتبدأ الحصة بالرمز (" + code + ") — ابعته للطلاب عشان يدخلوا معاك."; },
       "أرقام فقط، 4 أرقام على الأقل — اخترها وابعتها للطلاب.",
       function(){ return tPass.value.length > 0; });
-    tPass.addEventListener("input", tSync);
+    tPass.addEventListener("input", function(){
+      if (tError && hasTeacherPassword()) tError.textContent = "";
+      tSync();
+    });
     tForm.addEventListener("submit", function(ev){
       ev.preventDefault();
       var code = tSync();
@@ -4091,7 +4107,7 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
       }
       var stored = lsGet(ADMIN_CODE_KEY);
       if (!stored){
-        if (tError) tError.textContent = "لسه ما فيش كلمة سر معلم محفوظة على الجهاز ده. افتح «دخول المعلم» من فوق وحط كلمة سرك أول مرة، وبعدين ارجع ابدأ الحصة من هنا بنفس كلمة السر.";
+        showNoPassword();
         return;
       }
       tBtn.disabled = true;
@@ -7637,7 +7653,11 @@ document.addEventListener("keydown", function(e){
    published question bank, and "export" bakes them into a student copy that
    gets published on the same platform link. */
 var OWNER_PHONE = "0531522914";
-var ADMIN_CODE_KEY = "alkamel_admin_code_v1";
+/* v2: تصفير كلمة سر المعلم القديمة — المفتاح القديم (v1) لم يعد يُقرأ،
+   فأول فتح لـ«دخول المعلم» بعد هذا التحديث يطلب وضع كلمة سر جديدة
+   يختارها المعلم على جهازه، وهي نفسها التي تُستخدم لبدء الحصة المباشرة.
+   لا توجد أي كلمة سر مكتوبة في الكود. */
+var ADMIN_CODE_KEY = "alkamel_admin_code_v2";
 var ADMIN_OV_KEY = "alkamel_admin_overrides_v1";
 var ADMIN_CH_KEY = "alkamel_admin_changes_v2";
 var adminUnlocked = false, adminFocusId = null, adminTab = "questions";
@@ -8650,12 +8670,12 @@ function adminOpen(tab, division){
   $("adminGate").hidden = false;
   $("adminPanel").hidden = true;
   var has = !!lsGet(ADMIN_CODE_KEY);
-  $("adminGateTitle").textContent = has ? "دخول المعلم" : "ضع كلمة مرورك أول مرة";
+  $("adminGateTitle").textContent = has ? "دخول المعلم" : "ضع كلمة سر جديدة";
   $("adminGateNote").textContent = has
-    ? "ادخل برقم جوالك وكلمة مرورك لفتح لوحة التحكم. الطلاب يدخلون المنصة مجانًا من غير حساب."
-    : "أول مرة: رقم حسابك هو رقم جوالك، واختر كلمة مرور خاصة بك واحفظها جيدًا؛ ستُحفظ على هذا الجهاز، ولن تفتح لوحة التحكم بعدها إلا برقمك وكلمة مرورك. الطلاب يدخلون مجانًا من غير حساب.";
+    ? "ادخل برقم جوالك وكلمة سرك الجديدة لفتح لوحة التحكم، وهي نفسها التي تبدأ بها الحصة المباشرة. الطلاب يدخلون المنصة مجانًا من غير حساب."
+    : "اختر كلمة سر جديدة خاصة بك واحفظها جيدًا، واكتبها مرتين؛ ستُحفظ على هذا الجهاز فقط، وبها تفتح لوحة التحكم وتبدأ الحصة المباشرة من قسم «الحصص المباشرة». الطلاب يدخلون مجانًا من غير حساب.";
   $("adminCode2Wrap").hidden = has;
-  $("adminGateBtn").textContent = has ? "فتح لوحة التحكم" : "حفظ كلمة المرور وفتح اللوحة";
+  $("adminGateBtn").textContent = has ? "فتح لوحة التحكم" : "حفظ كلمة السر الجديدة وفتح اللوحة";
   $("adminGateError").textContent = "";
   $("adminPhone").value = OWNER_PHONE;
   $("adminCode").value = ""; $("adminCode2").value = "";
@@ -8949,7 +8969,7 @@ function attemptTeacherLogin(phoneValue, code, code2, errorEl, firstTimeStatus){
         return;
       }
       unlock();
-      if (firstTimeStatus) adminStatus("تم حفظ كلمة مرورك على هذا الجهاز. من الآن تفتح لوحة التحكم برقم جوالك وكلمة مرورك.");
+      if (firstTimeStatus) adminStatus("تم حفظ كلمة سرك الجديدة على هذا الجهاز. من الآن تفتح بها لوحة التحكم، وتبدأ بها الحصة المباشرة من قسم «الحصص المباشرة».");
     });
     return;
   }
