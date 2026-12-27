@@ -1126,10 +1126,27 @@
   /* منع نسخ نصوص المنصة والأسئلة، مع بقاء حقول الإدخال والتحرير طبيعية */
   body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
   input,textarea,select,[contenteditable="true"],[contenteditable=""]{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text;-webkit-touch-callout:default}
+
+  /* منع الطباعة: عند الطباعة تختفي كل محتويات المنصة وتظهر رسالة فقط */
+  .print-blocked{display:none}
+  @media print{
+    @page{margin:2cm}
+    html,body{background:#ffffff !important}
+    body > *:not(.print-blocked){display:none !important}
+    .print-blocked{
+      display:block !important;
+      color:#2e1f16; background:#ffffff;
+      font-family:"IBM Plex Sans Arabic", system-ui, sans-serif;
+      font-size:22pt; font-weight:700; line-height:1.9;
+      text-align:center; padding-top:35vh;
+    }
+  }
 </style>
 <link rel="canonical" href="https://mohamed-alkamel.github.io/">
 </head>
 <body class="gate-closed">
+
+<div class="print-blocked" aria-hidden="true">الطباعة غير متاحة في منصة الكامل</div>
 
 <header class="appbar">
   <div class="appbar-in">
@@ -8807,6 +8824,19 @@ startGroup("analogy", 0);
       e.preventDefault();
     }, true);
   });
+  /* منع اختصارات الطباعة (Ctrl/Cmd+P) وحفظ الصفحة (Ctrl/Cmd+S) وعرض المصدر (Ctrl/Cmd+U)
+     خارج حقول الإدخال والتحرير، حتى تظل نماذج التواصل ودخول المعلم تعمل طبيعياً */
+  document.addEventListener('keydown', function(e){
+    if(editable(e.target)) return;
+    if(!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey) return;
+    var code = e.code || '';
+    var key = (e.key || '').toLowerCase();
+    if(code === 'KeyP' || code === 'KeyS' || code === 'KeyU' ||
+       key === 'p' || key === 's' || key === 'u'){
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
 })();
 </script>
 </body>
