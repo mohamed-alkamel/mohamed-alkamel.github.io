@@ -1579,6 +1579,78 @@
   .live-open-link{padding:10px 22px; font-size:1rem; min-height:48px}
   .share-guide{margin-top:16px; padding:16px 18px 12px}
 
+
+  /* ---------- ترتيب الشاشة الرئيسية من فوق لتحت ---------- */
+  /* عمود واحد واضح بعرض الشاشة: باركود، ترحيب وصور، بطاقات الأقسام، تواصل تحت */
+  .appbar-in{max-width:1180px}
+  body[data-view="home"] main.wrap{max-width:1180px; width:100%}
+  body[data-view="home"] .intro,
+  body[data-view="home"] .platform-map,
+  body[data-view="home"] .qr-card,
+  body[data-view="home"] .install-strip,
+  body[data-view="home"] .contact,
+  body[data-view="home"] .foot{width:100%}
+  .home-label{font-size:1.05rem; padding:7px 22px; margin-bottom:0}
+  /* باركود المنصة أعلى الشاشة الرئيسية في شريط مرتب */
+  .qr-card{margin:4px 0 0; padding:16px 20px; gap:20px; flex-wrap:nowrap}
+  .qr-card img{width:148px; height:148px}
+  .qr-card-text{min-width:0}
+  /* الترحيب وصور المعلمين على اليمين مرتبين */
+  .intro{margin-top:18px}
+  .hero-photos{justify-content:flex-start}
+  .hero-person{flex:0 1 250px; max-width:250px}
+  .platform-map{margin-top:22px}
+  .install-strip{margin-top:18px}
+  /* التواصل والإرسال تحت بعرض الشاشة كاملة ومرتب */
+  .contact{margin-top:22px; padding:28px 26px}
+  .contact p{max-width:780px}
+  .contact-numbers{flex-direction:row; flex-wrap:wrap; justify-content:center; gap:4px 44px}
+  .contact-actions{gap:10px}
+  .contact-actions .contact-btn{flex:1 1 180px; max-width:none}
+  .send-toggle{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    margin-top:20px; min-height:54px; padding:12px 34px;
+    background:transparent; color:#eedaa8; font:inherit; font-size:1.08rem; font-weight:800;
+    border:2px solid var(--gold); border-radius:14px; cursor:pointer;
+  }
+  .send-toggle svg{width:20px; height:20px; flex:none}
+  .send-toggle:hover{background:rgba(238,218,168,.14)}
+  .send-toggle:focus-visible{outline:3px solid #ffffff; outline-offset:2px}
+  .send-form[hidden]{display:none !important}
+  .send-form{max-width:860px}
+  .send-form:not([hidden]){display:grid; grid-template-columns:1fr 1fr; gap:0 16px}
+  .send-form > *{grid-column:1 / -1}
+  .send-form > .send-field:nth-child(3),
+  .send-form > .send-field:nth-child(4){grid-column:auto}
+  /* عرض دخول المعلم بعرض الشاشة */
+  .admin-overlay{padding:14px 14px calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .admin-card{width:100%; max-width:none}
+  .admin-card:has(> #adminGate:not([hidden])){max-width:none}
+  #adminGate{max-width:640px; margin:0 auto}
+  @media (min-width:1180px){
+    body[data-view="home"] main.wrap{display:block}
+    body[data-view="home"] .intro h1{font-size:3rem}
+    body[data-view="home"] .hero-person{max-width:250px}
+    body[data-view="home"] .hero-figure .hero-name{font-size:1.25rem; padding:6px 26px}
+    body[data-view="home"] .hero-figure .hero-name span{font-size:.95rem}
+  }
+  @media (max-width:700px){
+    .contact{padding:24px 16px}
+    .contact-actions .contact-btn{flex:1 1 140px; padding:12px 10px; font-size:.98rem}
+    .send-form:not([hidden]){grid-template-columns:1fr}
+    .send-form > .send-field:nth-child(3),
+    .send-form > .send-field:nth-child(4){grid-column:1 / -1}
+  }
+  @media (max-width:560px){
+    .qr-card{flex-direction:row; text-align:start; padding:14px; gap:14px}
+    .qr-card img{width:112px; height:112px; padding:6px}
+    .qr-card-text h3{font-size:1.18rem}
+    .qr-card-text p{font-size:.92rem; line-height:1.75}
+    .qr-actions{justify-content:flex-start}
+    .qr-actions a{padding:7px 14px; font-size:.92rem}
+    .hero-person{flex:1 1 0; max-width:none}
+  }
+
   /* منع نسخ نصوص المنصة والأسئلة، مع بقاء حقول الإدخال والتحرير طبيعية */
   body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
   input,textarea,select,[contenteditable="true"],[contenteditable=""]{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text;-webkit-touch-callout:default}
@@ -1635,6 +1707,17 @@
 </aside>
 
 <main class="wrap" id="top">
+<div class="qr-card">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAuQAAALkAQMAAAB9arImAAAABlBMVEUuHxb///8PvfOLAAAC3ElEQVR42u3dQW7jMAwFUKEX8P1v6Ruo7UwKWSLlpjMIUIDPiyCJnbfI5oMSJbX+wutsdDqdTqfT6XQ6nU6n/4fe1ut4fPf5xN+P49146s93W+Dj7lt75UWn0+l0+m/Tv2LxuKbtCNLt3fHbO8D/TqfT6fSyuXotVadcfZSqS5COsnQP+N/pdDqdLlf7MvD7SNhpzHd8N34hV+l0Op0uV3e5OuJzGeRVr9LpdDqd/n2u5jOoS0U6la8hSM2v0ul0Ol2u7vqBf/QSAblKp9Pp9KK5ur2mlAxtTN8BcpVOp9PpRXP1TG7E4d6sgyk0ORkHptPpdLpcDR9vOn5jDTuSWN8SnU6n08vn6nbeNF9d08MjoY3YODCdTqfTy9erUyxmten149I8nFaz/nc6nU6n165Xs2L0fr+lUcguJa1cpdPpdHrlXL0m4jLneoa6NowIt+wR/zudTqfTC+dqTNOlLL3+It5YHpGrdDqdTi+bq2si5je2DU3XJD6sX6XT6XS6erU/0Z4Uhop7Mr9q/SqdTqfTi+dqWE7Tdx1M/eZcc+tX6XQ6nS5X13U2m8U220alcJRNM79Kp9Pp9Nq5mp0Od3NizbIRU9s9LFfpdDqdXrRe3Y7lZpvvnyF6wzu5SqfT6fTy9Wq72Yb/icPizK/S6XQ6Xa7Ozb75deRDxflRNs38Kp1Op9Plaro5xPW5JUinG1n3k1yl0+l0eu16NUvYHnp/sxU3o651rjmdTqfTy+dqduU17DG3MW0yWb1Kp9Pp9Nr1aiw8886knjcKZ8/JVTqdTqeXzdXsSNUWlqluG4DDehy5SqfT6fTiuXpTfcZGpevDLblrHJhOp9PpcnXO1ZbMvp7zjsJn2ODQvvt0Op1Ol6vPjPTGKjXbrt84MJ1Op9Pl6n5+NZ4Tt303Uleu0ul0Or12ri7XkQ/8bvP3Wr6e9lui0+l0eu1cfdF10ul0Op1Op9PpdDqd/m/6O8a5IcUiJ1mgAAAAAElFTkSuQmCC" alt="باركود منصة الكامل — امسحه بكاميرا الجوال لفتح المنصة كلها مباشرة" width="740" height="740" loading="lazy">
+      <div class="qr-card-text">
+        <h3>باركود منصة الكامل</h3>
+        <p>امسح الباركود بكاميرا الجوال، وتفتح لك منصة الكامل كلها مباشرة: أوراق العمل ومادة الكفايات والقسم اللفظي والقسم الكمي والحصص المباشرة. يمكنك أيضاً تحميل صورة الباركود وطباعتها أو إرسالها للطلاب.</p>
+        <div class="qr-actions">
+          <a href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAuQAAALkAQMAAAB9arImAAAABlBMVEUuHxb///8PvfOLAAAC3ElEQVR42u3dQW7jMAwFUKEX8P1v6Ruo7UwKWSLlpjMIUIDPiyCJnbfI5oMSJbX+wutsdDqdTqfT6XQ6nU6n/4fe1ut4fPf5xN+P49146s93W+Dj7lt75UWn0+l0+m/Tv2LxuKbtCNLt3fHbO8D/TqfT6fSyuXotVadcfZSqS5COsnQP+N/pdDqdLlf7MvD7SNhpzHd8N34hV+l0Op0uV3e5OuJzGeRVr9LpdDqd/n2u5jOoS0U6la8hSM2v0ul0Ol2u7vqBf/QSAblKp9Pp9KK5ur2mlAxtTN8BcpVOp9PpRXP1TG7E4d6sgyk0ORkHptPpdLpcDR9vOn5jDTuSWN8SnU6n08vn6nbeNF9d08MjoY3YODCdTqfTy9erUyxmten149I8nFaz/nc6nU6n165Xs2L0fr+lUcguJa1cpdPpdHrlXL0m4jLneoa6NowIt+wR/zudTqfTC+dqTNOlLL3+It5YHpGrdDqdTi+bq2si5je2DU3XJD6sX6XT6XS6erU/0Z4Uhop7Mr9q/SqdTqfTi+dqWE7Tdx1M/eZcc+tX6XQ6nS5X13U2m8U220alcJRNM79Kp9Pp9Nq5mp0Od3NizbIRU9s9LFfpdDqdXrRe3Y7lZpvvnyF6wzu5SqfT6fTy9Wq72Yb/icPizK/S6XQ6Xa7Ozb75deRDxflRNs38Kp1Op9Plaro5xPW5JUinG1n3k1yl0+l0eu16NUvYHnp/sxU3o651rjmdTqfTy+dqduU17DG3MW0yWb1Kp9Pp9Nr1aiw8886knjcKZ8/JVTqdTqeXzdXsSNUWlqluG4DDehy5SqfT6fTiuXpTfcZGpevDLblrHJhOp9PpcnXO1ZbMvp7zjsJn2ODQvvt0Op1Ol6vPjPTGKjXbrt84MJ1Op9Pl6n5+NZ4Tt303Uleu0ul0Or12ri7XkQ/8bvP3Wr6e9lui0+l0eu1cfdF10ul0Op1Op9PpdDqd/m/6O8a5IcUiJ1mgAAAAAElFTkSuQmCC" download="باركود-منصة-الكامل.png">تحميل الباركود</a>
+          <a class="secondary" href="#top">فتح المنصة</a>
+        </div>
+      </div>
+    </div>
 
   <section class="intro">
     <div class="intro-top">
@@ -1792,18 +1875,6 @@
       </article>
     </div>
   </section>
-
-  <div class="qr-card">
-      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAuQAAALkAQMAAAB9arImAAAABlBMVEUuHxb///8PvfOLAAAC3ElEQVR42u3dQW7jMAwFUKEX8P1v6Ruo7UwKWSLlpjMIUIDPiyCJnbfI5oMSJbX+wutsdDqdTqfT6XQ6nU6n/4fe1ut4fPf5xN+P49146s93W+Dj7lt75UWn0+l0+m/Tv2LxuKbtCNLt3fHbO8D/TqfT6fSyuXotVadcfZSqS5COsnQP+N/pdDqdLlf7MvD7SNhpzHd8N34hV+l0Op0uV3e5OuJzGeRVr9LpdDqd/n2u5jOoS0U6la8hSM2v0ul0Ol2u7vqBf/QSAblKp9Pp9KK5ur2mlAxtTN8BcpVOp9PpRXP1TG7E4d6sgyk0ORkHptPpdLpcDR9vOn5jDTuSWN8SnU6n08vn6nbeNF9d08MjoY3YODCdTqfTy9erUyxmten149I8nFaz/nc6nU6n165Xs2L0fr+lUcguJa1cpdPpdHrlXL0m4jLneoa6NowIt+wR/zudTqfTC+dqTNOlLL3+It5YHpGrdDqdTi+bq2si5je2DU3XJD6sX6XT6XS6erU/0Z4Uhop7Mr9q/SqdTqfTi+dqWE7Tdx1M/eZcc+tX6XQ6nS5X13U2m8U220alcJRNM79Kp9Pp9Nq5mp0Od3NizbIRU9s9LFfpdDqdXrRe3Y7lZpvvnyF6wzu5SqfT6fTy9Wq72Yb/icPizK/S6XQ6Xa7Ozb75deRDxflRNs38Kp1Op9Plaro5xPW5JUinG1n3k1yl0+l0eu16NUvYHnp/sxU3o651rjmdTqfTy+dqduU17DG3MW0yWb1Kp9Pp9Nr1aiw8886knjcKZ8/JVTqdTqeXzdXsSNUWlqluG4DDehy5SqfT6fTiuXpTfcZGpevDLblrHJhOp9PpcnXO1ZbMvp7zjsJn2ODQvvt0Op1Ol6vPjPTGKjXbrt84MJ1Op9Pl6n5+NZ4Tt303Uleu0ul0Or12ri7XkQ/8bvP3Wr6e9lui0+l0eu1cfdF10ul0Op1Op9PpdDqd/m/6O8a5IcUiJ1mgAAAAAElFTkSuQmCC" alt="باركود منصة الكامل — امسحه بكاميرا الجوال لفتح المنصة كلها مباشرة" width="740" height="740" loading="lazy">
-      <div class="qr-card-text">
-        <h3>باركود منصة الكامل</h3>
-        <p>امسح الباركود بكاميرا الجوال، وتفتح لك منصة الكامل كلها مباشرة: أوراق العمل ومادة الكفايات والقسم اللفظي والقسم الكمي والحصص المباشرة. يمكنك أيضاً تحميل صورة الباركود وطباعتها أو إرسالها للطلاب.</p>
-        <div class="qr-actions">
-          <a href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAuQAAALkAQMAAAB9arImAAAABlBMVEUuHxb///8PvfOLAAAC3ElEQVR42u3dQW7jMAwFUKEX8P1v6Ruo7UwKWSLlpjMIUIDPiyCJnbfI5oMSJbX+wutsdDqdTqfT6XQ6nU6n/4fe1ut4fPf5xN+P49146s93W+Dj7lt75UWn0+l0+m/Tv2LxuKbtCNLt3fHbO8D/TqfT6fSyuXotVadcfZSqS5COsnQP+N/pdDqdLlf7MvD7SNhpzHd8N34hV+l0Op0uV3e5OuJzGeRVr9LpdDqd/n2u5jOoS0U6la8hSM2v0ul0Ol2u7vqBf/QSAblKp9Pp9KK5ur2mlAxtTN8BcpVOp9PpRXP1TG7E4d6sgyk0ORkHptPpdLpcDR9vOn5jDTuSWN8SnU6n08vn6nbeNF9d08MjoY3YODCdTqfTy9erUyxmten149I8nFaz/nc6nU6n165Xs2L0fr+lUcguJa1cpdPpdHrlXL0m4jLneoa6NowIt+wR/zudTqfTC+dqTNOlLL3+It5YHpGrdDqdTi+bq2si5je2DU3XJD6sX6XT6XS6erU/0Z4Uhop7Mr9q/SqdTqfTi+dqWE7Tdx1M/eZcc+tX6XQ6nS5X13U2m8U220alcJRNM79Kp9Pp9Nq5mp0Od3NizbIRU9s9LFfpdDqdXrRe3Y7lZpvvnyF6wzu5SqfT6fTy9Wq72Yb/icPizK/S6XQ6Xa7Ozb75deRDxflRNs38Kp1Op9Plaro5xPW5JUinG1n3k1yl0+l0eu16NUvYHnp/sxU3o651rjmdTqfTy+dqduU17DG3MW0yWb1Kp9Pp9Nr1aiw8886knjcKZ8/JVTqdTqeXzdXsSNUWlqluG4DDehy5SqfT6fTiuXpTfcZGpevDLblrHJhOp9PpcnXO1ZbMvp7zjsJn2ODQvvt0Op1Ol6vPjPTGKjXbrt84MJ1Op9Pl6n5+NZ4Tt303Uleu0ul0Or12ri7XkQ/8bvP3Wr6e9lui0+l0eu1cfdF10ul0Op1Op9PpdDqd/m/6O8a5IcUiJ1mgAAAAAElFTkSuQmCC" download="باركود-منصة-الكامل.png">تحميل الباركود</a>
-          <a class="secondary" href="#top">فتح المنصة</a>
-        </div>
-      </div>
-    </div>
 
 <script>
 (function(){
@@ -5628,7 +5699,12 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
       </a>
     </div>
 
-    <form class="send-form" id="sendForm" novalidate>
+    <button type="button" class="send-toggle" id="toggleSendForm" aria-expanded="false" aria-controls="sendForm">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+      <span class="send-toggle-text">إرسال رسالة</span>
+    </button>
+
+    <form class="send-form" id="sendForm" novalidate hidden>
       <h3>ابعت رسالتك</h3>
       <p class="send-intro">اكتب اسمك ورسالتك، واضغط إرسال — هيفتح واتساب أو الرسايل ورسالتك جاهزة.</p>
       <div class="send-field">
@@ -5672,6 +5748,22 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
   var phoneEl=document.getElementById('sendPhone');
   var msgEl=document.getElementById('sendMessage');
   var errEl=document.getElementById('sendError');
+  var toggleBtn=document.getElementById('toggleSendForm');
+  function setFormOpen(open){
+    form.hidden=!open;
+    if(toggleBtn){
+      toggleBtn.setAttribute('aria-expanded', open?'true':'false');
+      var label=toggleBtn.querySelector('.send-toggle-text');
+      if(label) label.textContent=open?'إخفاء نموذج الرسالة':'إرسال رسالة';
+    }
+  }
+  if(toggleBtn) toggleBtn.addEventListener('click',function(){
+    setFormOpen(form.hidden);
+    if(!form.hidden) msgEl.focus({preventScroll:true});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="#contact"]'),function(a){
+    a.addEventListener('click',function(){ setFormOpen(true); });
+  });
   function chosenNumber(){
     var r=form.querySelector('input[name="sendNumber"]:checked');
     return r?r.value:'966531522914';
@@ -9436,6 +9528,13 @@ $("adminExport").addEventListener("click", function(){
   var panel = clone.querySelector("#adminPanel"); if (panel) panel.hidden = true;
   var install = clone.querySelector("#install-app"); if (install) install.hidden = false;
   var steps = clone.querySelector("#install-steps"); if (steps) steps.hidden = true;
+  var sendFormClone = clone.querySelector("#sendForm"); if (sendFormClone) sendFormClone.hidden = true;
+  var sendToggleClone = clone.querySelector("#toggleSendForm");
+  if (sendToggleClone){
+    sendToggleClone.setAttribute("aria-expanded", "false");
+    var sendToggleLabel = sendToggleClone.querySelector(".send-toggle-text");
+    if (sendToggleLabel) sendToggleLabel.textContent = "إرسال رسالة";
+  }
   var result = clone.querySelector("#resultCard"); if (result) result.classList.remove("show");
   var quiz = clone.querySelector("#quizCard"); if (quiz) quiz.style.display = "";
   if (cbody) cbody.style.overflow = "";
