@@ -3873,7 +3873,10 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
    المعلم يكتب رمز الحصة + كلمة سر المعلم نفسها المستخدمة في «دخول المعلم»
    (نفس آلية التحقق الحالية: verifyPassword على القيمة المحفوظة على هذا الجهاز)،
    فإذا صحّت فتحت غرفته ويبعت الرمز للطلاب. الطالب يكتب الرمز فقط
-   ويدخل نفس الغرفة: https://meet.ffmuc.net/alkamel-live-{الرمز} */
+   ويدخل نفس الغرفة: https://meet.ffmuc.net/alkamel-live-{الرمز}
+   مع إعدادات Jitsi لفتح الحصة بعرض المسرح (stage view) من غير عرض المربعات،
+   فتظهر شاشة المشاركة كبيرة بعرض الشاشة كاملة للمعلم والطالب على حد سواء:
+   #config.startWithTileView=false&config.disableTileView=true */
 (function(){
   function normalize(v){
     return String(v || "")
@@ -3882,7 +3885,7 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
       .replace(/[^0-9]/g, "")
       .slice(0, 10);
   }
-  function roomUrl(code){ return "https://meet.ffmuc.net/alkamel-live-" + code; }
+  function roomUrl(code){ return "https://meet.ffmuc.net/alkamel-live-" + code + "#config.startWithTileView=false&config.disableTileView=true"; }
   function openRoom(code, fallback){
     var win = window.open(roomUrl(code), "_blank", "noopener");
     if (fallback){
