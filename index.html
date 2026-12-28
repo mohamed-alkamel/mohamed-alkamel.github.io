@@ -1996,9 +1996,10 @@
   body.teacher-mode .freq-grid > .freq-card{display:flex !important}
   body.teacher-mode .freq-more-wrap{display:none !important}
   .freq-more-wrap{display:flex; justify-content:center; margin:20px 0 4px}
+  .freq-more-wrap.freq-more-top{margin:16px 0 2px}
   body:not([data-view="verbal"]) main.wrap > .freq-more-wrap{display:none !important}
   .freq-more-btn{
-    min-height:54px; padding:11px 34px; border-radius:14px;
+    width:100%; min-height:58px; padding:13px 34px; border-radius:14px;
     background:var(--primary); color:var(--primary-ink); border:1.5px solid var(--gold);
     font:inherit; font-size:1.05rem; font-weight:800; cursor:pointer;
     box-shadow:0 8px 22px rgba(59,35,20,.22);
@@ -2300,8 +2301,11 @@
     <span class="division-label">تابع القسم الأول — القسم اللفظي</span>
     <h2>الأقسام الأكثر تكراراً</h2>
     <p>نماذج الأقسام الأكثر تكراراً مرتبة برقم القسم، كل قسم في بطاقته وبأسئلته المتصلة. أول ١٢ قسماً ظاهرة، وباقي الأقسام تحت زر «عرض كل الأقسام».</p>
+    <div class="freq-more-wrap freq-more-top">
+      <button type="button" class="freq-more-btn" id="freqMoreBtnTop" aria-expanded="false" aria-controls="freqGrid">عرض كل الأقسام — باقي ١٤٤ قسماً مرتبة برقم القسم</button>
+    </div>
   </div>
-  <div class="freq-grid">
+  <div class="freq-grid" id="freqGrid">
   <section class="freq-card" aria-label="القسم الأول">
     <div class="freq-head">
       <span class="freq-badge">القسم الأول</span>
@@ -3391,7 +3395,7 @@
   </section>
   </div>
   <div class="freq-more-wrap">
-    <button type="button" class="freq-more-btn" id="freqMoreBtn" aria-expanded="false">عرض كل الأقسام</button>
+    <button type="button" class="freq-more-btn" id="freqMoreBtn" aria-expanded="false" aria-controls="freqGrid">عرض باقي الأقسام كلها — ١٤٤ قسماً مرتبة برقم القسم</button>
   </div>
 
   <div class="section-head" id="kami">
@@ -9880,8 +9884,12 @@ $("adminExport").addEventListener("click", function(){
   Array.prototype.forEach.call(clone.querySelectorAll(".freq-open-btn"), function(el){ el.remove(); });
   Array.prototype.forEach.call(clone.querySelectorAll(".freq-open"), function(el){ el.classList.remove("freq-open"); });
   Array.prototype.forEach.call(clone.querySelectorAll(".freq-grid.show-all"), function(el){ el.classList.remove("show-all"); });
-  var freqMoreClone = clone.querySelector("#freqMoreBtn");
-  if (freqMoreClone){ freqMoreClone.setAttribute("aria-expanded","false"); freqMoreClone.textContent = "عرض كل الأقسام"; }
+  Array.prototype.forEach.call(clone.querySelectorAll(".freq-more-btn"), function(b){
+    b.setAttribute("aria-expanded","false");
+    b.textContent = b.id === "freqMoreBtn"
+      ? "عرض باقي الأقسام كلها — ١٤٤ قسماً مرتبة برقم القسم"
+      : "عرض كل الأقسام — باقي ١٤٤ قسماً مرتبة برقم القسم";
+  });
   var cbody = clone.querySelector("body");
   if (cbody){ cbody.classList.remove("teacher-mode"); cbody.classList.add("gate-closed"); cbody.setAttribute("data-view", "home"); }
   Array.prototype.forEach.call(clone.querySelectorAll(".side-btn"), function(btn){
@@ -10118,17 +10126,26 @@ startGroup("analogy", 0);
 </script>
 <script>
 (function(){
-  var btn=document.getElementById('freqMoreBtn');
   var grid=document.querySelector('.freq-grid');
-  if(!btn||!grid) return;
-  btn.addEventListener('click',function(){
-    var open=grid.classList.toggle('show-all');
-    btn.setAttribute('aria-expanded', open?'true':'false');
-    btn.textContent=open?'إخفاء الأقسام الإضافية':'عرض كل الأقسام';
-    if(!open){
-      var head=document.getElementById('frequent');
-      if(head) head.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
-    }
+  var btns=document.querySelectorAll('.freq-more-btn');
+  if(!grid||!btns.length) return;
+  function sync(open){
+    Array.prototype.forEach.call(btns,function(b){
+      b.setAttribute('aria-expanded', open?'true':'false');
+      b.textContent=open
+        ? (b.id==='freqMoreBtn'?'طيّ الأقسام الإضافية — إظهار أول ١٢ قسماً فقط':'إخفاء الأقسام الإضافية — إظهار أول ١٢ قسماً فقط')
+        : (b.id==='freqMoreBtn'?'عرض باقي الأقسام كلها — ١٤٤ قسماً مرتبة برقم القسم':'عرض كل الأقسام — باقي ١٤٤ قسماً مرتبة برقم القسم');
+    });
+  }
+  Array.prototype.forEach.call(btns,function(btn){
+    btn.addEventListener('click',function(){
+      var open=grid.classList.toggle('show-all');
+      sync(open);
+      if(!open){
+        var head=document.getElementById('frequent');
+        if(head) head.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+      }
+    });
   });
 })();
 </script>
