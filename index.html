@@ -7769,7 +7769,8 @@ function buildFreqForm(cat, form){
       var qEl = document.createElement("p");
       var qType = raw.length > 5 ? raw[5] : null;
       qEl.className = "question" + (qType === "analogy" ? " pair-q" : "");
-      qEl.innerHTML = questionHTML({ q: raw[0], options: raw[1], type: qType });
+      qEl.innerHTML = Object.prototype.hasOwnProperty.call(decemberOffsets, cat)
+        ? esc(raw[0]) : questionHTML({ q: raw[0], options: raw[1], type: qType });
       row.appendChild(qEl);
       if (typeof adminUnlocked !== "undefined" && adminUnlocked){
         row.appendChild(makeQEditButton(cat, gi, qi, "fq-edit"));
@@ -7840,10 +7841,13 @@ function markFreqItem(item, raw, chosen){
   }
   var fb = item.querySelector(".feedback");
   fb.className = "feedback show " + (correct ? "good" : "bad");
+  var explanation = esc(raw[3]);
+  if (/^frequent(159|160|161|162)\|/.test(item.getAttribute("data-key") || ""))
+    explanation = explanation.replace(/\n/g, "<br>");
   fb.innerHTML = "<div class='verdict'>" + (correct ? CHECK : CROSS) + "<span>" +
     (correct ? "إجابة صحيحة، أحسنت!" : "إجابة غير صحيحة") + "</span></div>" +
-    "<p class='explain'>" + (correct ? esc(raw[3])
-      : "الإجابة الصحيحة: <b>" + LETTERS[raw[2]] + " ـ " + esc(raw[1][raw[2]]) + "</b><br>" + esc(raw[3])) + "</p>";
+    "<p class='explain'>" + (correct ? explanation
+      : "الإجابة الصحيحة: <b>" + LETTERS[raw[2]] + " ـ " + esc(raw[1][raw[2]]) + "</b><br>" + explanation) + "</p>";
   return correct;
 }
 function chooseFreq(cat, gi, qi, i, item, form){
