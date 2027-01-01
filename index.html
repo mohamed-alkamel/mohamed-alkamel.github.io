@@ -1363,7 +1363,9 @@
   body[data-view="home"] main.wrap > .live-card,
   body[data-view="home"] main.wrap > #kafayat,
   body[data-view="home"] main.wrap > #kafayatSubject,
-  body[data-view="home"] main.wrap > #kafayat1{display:none !important}
+  body[data-view="home"] main.wrap > #kafayat1,
+  body[data-view="home"] main.wrap > #kafayat2,
+  body[data-view="home"] main.wrap > #physics3{display:none !important}
   body[data-view="verbal"] main.wrap > .intro,
   body[data-view="verbal"] main.wrap > .platform-map,
   body[data-view="verbal"] main.wrap > .qr-card,
@@ -1375,7 +1377,9 @@
   body[data-view="verbal"] main.wrap > .live-card,
   body[data-view="verbal"] main.wrap > #kafayat,
   body[data-view="verbal"] main.wrap > #kafayatSubject,
-  body[data-view="verbal"] main.wrap > #kafayat1{display:none !important}
+  body[data-view="verbal"] main.wrap > #kafayat1,
+  body[data-view="verbal"] main.wrap > #kafayat2,
+  body[data-view="verbal"] main.wrap > #physics3{display:none !important}
   body[data-view="kami"] main.wrap > .intro,
   body[data-view="kami"] main.wrap > .platform-map,
   body[data-view="kami"] main.wrap > .qr-card,
@@ -1392,7 +1396,9 @@
   body[data-view="kami"] main.wrap > .live-card,
   body[data-view="kami"] main.wrap > #kafayat,
   body[data-view="kami"] main.wrap > #kafayatSubject,
-  body[data-view="kami"] main.wrap > #kafayat1{display:none !important}
+  body[data-view="kami"] main.wrap > #kafayat1,
+  body[data-view="kami"] main.wrap > #kafayat2,
+  body[data-view="kami"] main.wrap > #physics3{display:none !important}
   body[data-view="live"] main.wrap > .intro,
   body[data-view="live"] main.wrap > .platform-map,
   body[data-view="live"] main.wrap > .qr-card,
@@ -1409,7 +1415,9 @@
   body[data-view="live"] main.wrap > #kamiCard,
   body[data-view="live"] main.wrap > #kafayat,
   body[data-view="live"] main.wrap > #kafayatSubject,
-  body[data-view="live"] main.wrap > #kafayat1{display:none !important}
+  body[data-view="live"] main.wrap > #kafayat1,
+  body[data-view="live"] main.wrap > #kafayat2,
+  body[data-view="live"] main.wrap > #physics3{display:none !important}
   body[data-view="worksheets"] main.wrap > .intro,
   body[data-view="worksheets"] main.wrap > .platform-map,
   body[data-view="worksheets"] main.wrap > .qr-card,
@@ -1443,15 +1451,26 @@
   body[data-view="kafayat"] main.wrap > #kamiCard,
   body[data-view="kafayat"] main.wrap > #live,
   body[data-view="kafayat"] main.wrap > .live-card,
-  body[data-view="kafayat"] main.wrap > #kafayat{display:none !important}
-  /* تظهر ورقة أول ثانوي وحدها عند اختيارها. */
+  body[data-view="kafayat"] main.wrap > #kafayat,
+  body[data-view="kafayat"] main.wrap > #physics3{display:none !important}
+  /* أوراق العمل: بطاقات اختيار منفصلة أولاً، والضغط على بطاقة يعرض ورقتها وحدها
+     ويخفي باقي الأوراق تماماً — لا تظهر ورقتان مفتوحتان تحت بعضهما أبداً */
   body[data-view="worksheets"] main.wrap > #kafayat1,
-  body[data-view="kafayat"] main.wrap > #kafayat1{display:none !important}
+  body[data-view="worksheets"] main.wrap > #kafayat2,
+  body[data-view="worksheets"] main.wrap > #physics3,
+  body[data-view="kafayat"] main.wrap > #kafayat1,
+  body[data-view="kafayat"] main.wrap > #kafayat2{display:none !important}
   body[data-view="worksheets"][data-sheet="kafayat1"] main.wrap > #kafayat1,
-  body[data-view="kafayat"][data-sheet="kafayat1"] main.wrap > #kafayat1{display:block !important}
+  body[data-view="worksheets"][data-sheet="kafayat2"] main.wrap > #kafayat2,
+  body[data-view="worksheets"][data-sheet="physics3"] main.wrap > #physics3,
+  body[data-view="kafayat"][data-sheet="kafayat1"] main.wrap > #kafayat1,
+  body[data-view="kafayat"][data-sheet="kafayat2"] main.wrap > #kafayat2{display:block !important}
   body[data-view="worksheets"][data-sheet="kafayat1"] main.wrap > #kafayat,
-  body[data-view="kafayat"][data-sheet="kafayat1"] main.wrap > #kafayatSubject{display:none !important}
-  .ws-picker{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-top:16px}
+  body[data-view="worksheets"][data-sheet="kafayat2"] main.wrap > #kafayat,
+  body[data-view="worksheets"][data-sheet="physics3"] main.wrap > #kafayat,
+  body[data-view="kafayat"][data-sheet="kafayat1"] main.wrap > #kafayatSubject,
+  body[data-view="kafayat"][data-sheet="kafayat2"] main.wrap > #kafayatSubject{display:none !important}
+  .ws-picker{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:16px}
   .ws-picker.two{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ws-pick-card{
     display:flex; flex-direction:column; align-items:flex-start; gap:10px;
@@ -2006,10 +2025,6 @@
   /* آخر الصفحة: خطوات التثبيت، الأسئلة الشائعة، التواصل واتساب */
   .install-strip{margin-top:var(--gap)}
   .start-steps{margin-top:var(--gap)}
-.december-top{display:inline-flex;align-items:center;gap:7px;flex:none;background:#331f12;color:#fff6e3;font-weight:800;font-size:1rem;padding:9px 18px;border-radius:12px;border:2px solid #eedaa8;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer;font-family:inherit}
-.december-top svg{width:17px;height:17px;flex:none}
-.december-top:hover{filter:brightness(1.35)}
-.december-top:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 <meta name="google-site-verification" content="Va1ZN0cExURpll9dI8NO24iw0yBzrUIauNcceZmg_0Y" />
 </head>
@@ -2028,10 +2043,10 @@
     </a>
     <nav class="top-divisions" aria-label="أقسام المنصة الرئيسية">
     <button type="button" class="verbal-top" data-enter-target="sections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>القسم اللفظي</button>
-    <button type="button" class="december-top" data-enter-target="decemberHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18M8 14h5M8 17h8"/></svg>ملفات ديسمبر</button>
     <button type="button" class="kami-top" data-enter-target="kami"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg>القسم الكمي</button>
     <button type="button" class="live-top" data-enter-target="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>الحصص المباشرة</button>
     <button type="button" class="worksheets-top" data-enter-target="kafayat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>منهج المدرسة</button>
+    <button type="button" class="kafayat-top" data-enter-target="kafayat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h5"/></svg>مادة الكفايات</button>
     </nav>
     <a class="teacher-login" href="#admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>دخول المعلم</a>
   </div>
@@ -2039,13 +2054,10 @@
 
 <aside class="side-nav" aria-label="التنقل الرئيسي في المنصة">
   <div class="side-brand"><span class="side-mark" aria-hidden="true">ك</span><b>الكامل</b></div>
-  <nav class="side-menu" aria-label="التنقل بين أقسام المنصة">
+  <nav class="side-menu" aria-label="الشاشة الرئيسية والقسم اللفظي والقسم الكمي">
     <button type="button" class="side-btn" data-view-target="home" title="الشاشة الرئيسية" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span class="side-btn-text"><b>الشاشة الرئيسية</b><span>الترحيب وبطاقات الأقسام</span></span></button>
     <button type="button" class="side-btn" data-view-target="verbal" title="القسم اللفظي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span class="side-btn-text"><b>القسم اللفظي</b><span>التناظر والأكثر تكراراً</span></span></button>
-    <button type="button" class="side-btn" data-enter-target="decemberHome" title="ملفات ديسمبر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18M8 14h5M8 17h8"/></svg><span class="side-btn-text"><b>ملفات ديسمبر</b><span>الجزء الأول والثاني</span></span></button>
     <button type="button" class="side-btn" data-view-target="kami" title="القسم الكمي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg><span class="side-btn-text"><b>القسم الكمي</b><span>٥٣٤ + ٦٠ سؤالاً</span></span></button>
-    <button type="button" class="side-btn" data-view-target="live" title="الحصص المباشرة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span class="side-btn-text"><b>الحصص المباشرة</b><span>الدخول برمز الحصة</span></span></button>
-    <button type="button" class="side-btn" data-view-target="worksheets" title="منهج المدرسة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg><span class="side-btn-text"><b>منهج المدرسة</b><span>كفايات أول ثانوي</span></span></button>
   </nav>
 </aside>
 
@@ -2097,7 +2109,7 @@
     <div class="chips" aria-label="أرقام سريعة عن المنصة">
       <div class="stat"><b><span class="num total-questions">٢٤٧٣</span></b><span>سؤالاً في القسم اللفظي</span></div>
       <div class="stat"><b>٥٩٤</b><span>سؤالاً في القسم الكمي</span></div>
-      <div class="stat"><b>٦٥</b><span>سؤالاً في أوراق العمل</span></div>
+      <div class="stat"><b>٢٢٠</b><span>سؤالاً في أوراق العمل</span></div>
       <div class="stat"><b>٤</b><span>أقسام رئيسية بتصحيح فوري وشرح</span></div>
       <div class="visitor-counter" id="visitorCounter" aria-label="عدّاد زيارات المنصة">
         <span class="vc-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>عدّاد زيارات المنصة</span>
@@ -2142,20 +2154,12 @@
     <div class="platform-grid">
       <article class="platform-card">
         <span class="platform-no">١</span>
-        <h3>التناظر اللفظي</h3>
-        <p>١١٤ سؤالاً في ٦ مجموعات: اختر مجموعة وحلّها سؤالاً سؤالاً بتصحيح فوري وشرح لكل إجابة.</p>
-        <span class="platform-meta">١١٤ سؤالاً</span>
+        <h3>القسم اللفظي</h3>
+        <p>التناظر اللفظي ١١٤ سؤالاً في ٦ مجموعات، ثم الأقسام الأكثر تكراراً مرتبة برقم القسم، وباقي الأقسام تحت «عرض كل الأقسام». وتجد «ملفات ديسمبر» التفاعلية هنا في الرئيسية تحت هذه البطاقة مباشرة.</p>
+        <span class="platform-meta">٢٤٧٣ سؤالاً لفظياً</span>
         <div class="platform-actions">
-          <button type="button" data-enter-target="sections">ابدأ التناظر اللفظي</button>
-        </div>
-      </article>
-      <article class="platform-card">
-        <span class="platform-no">٢</span>
-        <h3>الأكثر تكراراً</h3>
-        <p>الأقسام الأكثر تكراراً مرتبة برقم القسم، وباقي الأقسام تحت «عرض كل الأقسام».</p>
-        <span class="platform-meta">تدريب لفظي بتصحيح فوري</span>
-        <div class="platform-actions">
-          <button type="button" data-enter-target="frequent">ابدأ الأكثر تكراراً</button>
+          <button type="button" data-enter-target="sections">التناظر اللفظي</button>
+          <button type="button" class="secondary" data-enter-target="frequent">الأكثر تكراراً</button>
         </div>
       </article>
   <section class="december-home" id="decemberHome" aria-label="ملفات ديسمبر">
@@ -2268,7 +2272,7 @@
 })();
 </script>
       <article class="platform-card quant">
-        <span class="platform-no">٣</span>
+        <span class="platform-no">٢</span>
         <h3>القسم الكمي</h3>
         <p>بنك تدريبي بديل في ١١ مجموعة على أفكار المادة العلمية، ويمكنك أيضاً التدرب حسب المهارة: مقارنة، حساب وجبر، هندسة، إحصاء واحتمالات وأنماط.</p>
         <span class="platform-meta">٥٣٤ سؤالاً + ٦٠ سؤالاً مختاراً</span>
@@ -2278,7 +2282,7 @@
         </div>
       </article>
       <article class="platform-card live">
-        <span class="platform-no">٤</span>
+        <span class="platform-no">٣</span>
         <h3>الحصص المباشرة</h3>
         <p>حصص مباشرة مع الأستاذ محمد كامل: المعلم يبدأ الحصة الأول ويبعت رمزها للطلاب، والطالب يدخل بنفس الرمز.</p>
         <span class="platform-meta">البدء من عند المعلم فقط</span>
@@ -2287,12 +2291,14 @@
         </div>
       </article>
       <article class="platform-card school">
-        <span class="platform-no">٥</span>
+        <span class="platform-no">٤</span>
         <h3>منهج المدرسة</h3>
-        <p>أوراق العمل ومادة الكفايات معاً في مكان واحد: كفايات أول ثانوي، بتصحيح وشرح ودرجة نهائية.</p>
-        <span class="platform-meta">٦٥ سؤالاً</span>
+        <p>أوراق العمل ومادة الكفايات معاً في مكان واحد: كفايات أول ثانوي، وكفايات ثاني ثانوي، وفيزياء ثالث ثانوي، بتصحيح وشرح ودرجة نهائية.</p>
+        <span class="platform-meta">٦٥ سؤالاً لأول + ٤٩ سؤالاً لثاني + ١٠٦ أسئلة فيزياء لثالث</span>
         <div class="platform-actions">
           <button type="button" data-enter-target="kafayat1">كفايات أول ثانوي</button>
+          <button type="button" class="secondary" data-enter-target="kafayat2">كفايات ثاني ثانوي</button>
+          <button type="button" class="secondary" data-enter-target="physics3">فيزياء ثالث ثانوي</button>
         </div>
       </article>
     </div>
@@ -2320,7 +2326,7 @@
   });
   window.addEventListener('load',function(){
     var h=(window.location.hash||'').replace('#','');
-    if(h==='platformMap'||h==='sections'||h==='frequent'||h==='picker'||h==='quizCard'||h==='kafayat'||h==='kafayatSubject'||h==='kafayat1'||h==='kami'||h==='kamiCard'||h==='live'||h==='decemberHome'||h==='contact') enter(h);
+    if(h==='platformMap'||h==='sections'||h==='frequent'||h==='picker'||h==='quizCard'||h==='kafayat'||h==='kafayatSubject'||h==='kafayat1'||h==='kafayat2'||h==='physics3'||h==='kami'||h==='kamiCard'||h==='live'||h==='contact') enter(h);
   });
 })();
 </script>
@@ -4670,12 +4676,24 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
   <div class="section-head" id="kafayat">
     <span class="division-label kafayat">القسم الرابع — منهج المدرسة</span>
     <h2>منهج المدرسة</h2>
-    <p>أوراق العمل ومادة الكفايات معاً: كفايات أول ثانوي — اخترها وتظهر ورقتها فقط.</p>
+    <p>أوراق العمل ومادة الكفايات معاً: اختر بطاقة واحدة — كفايات أول ثانوي، أو كفايات ثاني ثانوي، أو فيزياء ثالث ثانوي — وتظهر ورقتها فقط.</p>
     <div class="ws-picker">
       <a class="ws-pick-card" href="#kafayat1" data-ws-open="kafayat1">
         <span class="ws-pick-no" aria-hidden="true">١</span>
         <strong>كفايات أول ثانوي</strong>
         <span class="ws-pick-count">٦٥ سؤالاً</span>
+        <span class="ws-pick-open">افتح الورقة ←</span>
+      </a>
+      <a class="ws-pick-card" href="#kafayat2" data-ws-open="kafayat2">
+        <span class="ws-pick-no" aria-hidden="true">٢</span>
+        <strong>كفايات ثاني ثانوي</strong>
+        <span class="ws-pick-count">٤٩ سؤالاً</span>
+        <span class="ws-pick-open">افتح الورقة ←</span>
+      </a>
+      <a class="ws-pick-card" href="#physics3" data-ws-open="physics3">
+        <span class="ws-pick-no" aria-hidden="true">٣</span>
+        <strong>فيزياء ثالث ثانوي</strong>
+        <span class="ws-pick-count">١٠٦ أسئلة</span>
         <span class="ws-pick-open">افتح الورقة ←</span>
       </a>
     </div>
@@ -5098,12 +5116,787 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
 })();
 </script>
 
-  <script>
+  <section class="card kaf-card" id="kafayat2" aria-label="أوراق عمل كفايات — ثاني ثانوي">
+    <button type="button" class="ws-back" data-ws-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>اختيار ورقة عمل أخرى</button>
+    <div class="kaf-top">
+      <h3>أوراق عمل كفايات — ثاني ثانوي</h3>
+      <span class="kaf-score" id="kafScore">أجبت عن ٠ من ٤٩</span>
+      <button type="button" class="kaf-reset" id="kafReset">إعادة الحل</button>
+    </div>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="kafProgress"></div></div>
+
+    <div id="kaf2All"></div>
+    <div id="kafTf" style="display:none"></div>
+    <div id="kafMcq" style="display:none"></div>
+
+    <div class="fq-item">
+      <span class="fq-num">أ</span>
+      <p class="question">«يحيا ابن زكريا من أنبياء بني إسرائيل». صحّح ما ورد من أخطاء، واكتب الجملة صحيحة:</p>
+      <input class="kaf-input" id="kafWA" type="text" autocomplete="off" placeholder="اكتب الجملة بعد التصحيح">
+      <button type="button" class="kaf-check" data-kaf-check="a">صحّح إجابتي</button>
+      <div class="feedback" id="kafFbA" aria-live="polite"><div class="verdict"></div><p class="explain">الإجابة النموذجية: <b>يحيى بن زكريا من أنبياء بني إسرائيل</b>. «يحيى» اسم علم يُكتب بالألف المقصورة، لا «يحيا» الفعل، وتُحذف ألف «ابن» إذا وقعت بين علمين الثاني أبٌ للأول فتُكتب «بن».</p></div>
+    </div>
+
+    <div class="fq-item">
+      <span class="fq-num">ب</span>
+      <p class="question">مستويات القراءة هي:</p>
+      <label class="kaf-label" for="kafWB1">١-</label>
+      <input class="kaf-input" id="kafWB1" type="text" autocomplete="off" placeholder="المستوى الأول">
+      <label class="kaf-label" for="kafWB2">٢-</label>
+      <input class="kaf-input" id="kafWB2" type="text" autocomplete="off" placeholder="المستوى الثاني">
+      <label class="kaf-label" for="kafWB3">٣-</label>
+      <input class="kaf-input" id="kafWB3" type="text" autocomplete="off" placeholder="المستوى الثالث">
+      <label class="kaf-label" for="kafWB4">٤-</label>
+      <input class="kaf-input" id="kafWB4" type="text" autocomplete="off" placeholder="المستوى الرابع">
+      <button type="button" class="kaf-check" data-kaf-check="b">صحّح إجابتي</button>
+      <div class="feedback" id="kafFbB" aria-live="polite"><div class="verdict"></div><p class="explain">الإجابة النموذجية: ١- المستوى الحرفي (قراءة السطور)، ٢- المستوى الاستنتاجي أو التفسيري (قراءة ما بين السطور)، ٣- المستوى النقدي، ٤- المستوى الإبداعي، والنقدي والإبداعي هما قراءة ما وراء السطور.</p></div>
+    </div>
+
+    <div class="fq-item">
+      <span class="fq-num">ج</span>
+      <p class="question">ألقى <b>الملك سلمان</b> خطبة المؤتمر. أعرب ما تحته خط:</p>
+      <label class="kaf-label" for="kafWC1">الملك:</label>
+      <input class="kaf-input" id="kafWC1" type="text" autocomplete="off" placeholder="إعراب كلمة الملك">
+      <label class="kaf-label" for="kafWC2">سلمان:</label>
+      <input class="kaf-input" id="kafWC2" type="text" autocomplete="off" placeholder="إعراب كلمة سلمان">
+      <button type="button" class="kaf-check" data-kaf-check="c">صحّح إجابتي</button>
+      <div class="feedback" id="kafFbC" aria-live="polite"><div class="verdict"></div><p class="explain">الإجابة النموذجية: <b>الملك</b>: فاعل مرفوع وعلامة رفعه الضمة الظاهرة على آخره. <b>سلمان</b>: بدل مطابق مرفوع وعلامة رفعه الضمة الظاهرة على آخره.</p></div>
+    </div>
+
+    <div class="fq-item">
+      <span class="fq-num">د</span>
+      <p class="question">حضر الطالبان ................ (أكمل بتوكيد معنوي مناسب)</p>
+      <input class="kaf-input" id="kafWD" type="text" autocomplete="off" placeholder="اكتب التوكيد المعنوي المناسب">
+      <button type="button" class="kaf-check" data-kaf-check="d">صحّح إجابتي</button>
+      <div class="feedback" id="kafFbD" aria-live="polite"><div class="verdict"></div><p class="explain">الإجابة النموذجية: حضر الطالبان <b>كلاهما</b>، و«كلاهما» توكيد معنوي مرفوع وعلامة رفعه الألف لأنه ملحق بالمثنى.</p></div>
+    </div>
+
+    <div class="fq-item">
+      <span class="fq-num">هـ</span>
+      <p class="question">قرأت الكتابَ ................ (أكمل بتوكيد معنوي مناسب)</p>
+      <input class="kaf-input" id="kafWE" type="text" autocomplete="off" placeholder="اكتب التوكيد المعنوي المناسب">
+      <button type="button" class="kaf-check" data-kaf-check="e">صحّح إجابتي</button>
+      <div class="feedback" id="kafFbE" aria-live="polite"><div class="verdict"></div><p class="explain">الإجابة النموذجية: قرأت الكتابَ <b>نفسَه</b>، و«نفسه» توكيد معنوي منصوب وعلامة نصبه الفتحة، وهو مضاف والهاء ضمير مضاف إليه.</p></div>
+    </div>
+
+    <div class="fq-item">
+      <span class="fq-num">و</span>
+      <p class="question">نجح الطلاب إلا <b>طالباً</b>. أعرب ما تحته خط:</p>
+      <input class="kaf-input" id="kafWF" type="text" autocomplete="off" placeholder="إعراب كلمة طالباً">
+      <button type="button" class="kaf-check" data-kaf-check="f">صحّح إجابتي</button>
+      <div class="feedback" id="kafFbF" aria-live="polite"><div class="verdict"></div><p class="explain">الإجابة النموذجية: <b>طالباً</b>: مستثنى منصوب وعلامة نصبه الفتحة الظاهرة على آخره، لأن الكلام تام مثبت.</p></div>
+    </div>
+
+    <div class="fq-item">
+      <span class="fq-num">ز</span>
+      <p class="question">«في الفصل 13 طالباً». اكتب العدد بالألفاظ واكتب الجملة كاملة:</p>
+      <input class="kaf-input" id="kafWG" type="text" autocomplete="off" placeholder="اكتب الجملة والعدد بالألفاظ">
+      <button type="button" class="kaf-check" data-kaf-check="g">صحّح إجابتي</button>
+      <div class="feedback" id="kafFbG" aria-live="polite"><div class="verdict"></div><p class="explain">الإجابة النموذجية: في الفصل <b>ثلاثة عشر طالباً</b>؛ الجزء الأول من العدد يخالف المعدود المذكر، والجزء الثاني يوافقه.</p></div>
+    </div>
+
+    <div class="fq-item">
+      <span class="fq-num">ح</span>
+      <p class="question">«انشاء الله سننجح». صحّح الخطأ الإملائي واكتب الجملة صحيحة:</p>
+      <input class="kaf-input" id="kafWH" type="text" autocomplete="off" placeholder="اكتب الجملة بعد التصحيح">
+      <button type="button" class="kaf-check" data-kaf-check="h">صحّح إجابتي</button>
+      <div class="feedback" id="kafFbH" aria-live="polite"><div class="verdict"></div><p class="explain">الإجابة النموذجية: <b>إن شاء الله سننجح</b>؛ «إن» حرف شرط و«شاء» فعل، وتُكتبان منفصلتين لا «انشاء».</p></div>
+    </div>
+
+    <div class="fq-item">
+      <span class="fq-num">ط</span>
+      <p class="question">أعجبت بالكتاب أسلوبِه. ما نوع البدل في الجملة؟</p>
+      <input class="kaf-input" id="kafWI" type="text" autocomplete="off" placeholder="اكتب نوع البدل">
+      <button type="button" class="kaf-check" data-kaf-check="i">صحّح إجابتي</button>
+      <div class="feedback" id="kafFbI" aria-live="polite"><div class="verdict"></div><p class="explain">الإجابة النموذجية: «أسلوبه» بدل <b>اشتمال</b> من «الكتاب»، لأن الأسلوب مما يشتمل عليه الكتاب وليس جزءاً حقيقياً منه.</p></div>
+    </div>
+
+    <div class="kaf-final" id="kafFinal" aria-live="polite">
+      <div class="kaf-final-score" id="kafFinalScore"></div>
+      <p id="kafFinalMsg"></p>
+    </div>
+  </section>
+<script>
+(function(){
+  var LETTERS=['أ','ب','ج'];
+  var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  var CROSS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  var MCQ=[
+    {q:'من موضوعات الوصف العلمي:',o:['وصف ظاهرة','وصف قصة','وصف الواقع'],a:0,w:'الوصف العلمي يتناول الظواهر والعمليات والتجارب وصفاً دقيقاً موضوعياً.'},
+    {q:'حدّد المثال الذي فيه خطأ إملائي:',o:['كيفما اجتهدت نجحت','عندما اجتهدت نجحت','كل ما اجتهدت نجحت'],a:2,w:'الصواب: «كلما اجتهدت نجحت» موصولة، لأن «كلما» ظرف يفيد التكرار وتُكتب كلمة واحدة.'},
+    {q:'من خطوات الكتابة العلمية جمع المعلومات من:',o:['مصادر مختلفة','المرجع فقط','الشبكة العنكبوتية فقط'],a:0,w:'تُجمع المعلومات من مصادر مختلفة متنوعة، لا من مصدر واحد فقط.'},
+    {q:'من خطوات الكتابة العلمية:',o:['البحث','الوصف','رسم مخطط'],a:2,w:'من خطوات الكتابة العلمية رسم مخطط للبحث بعد جمع المعلومات وقبل كتابة المسودة.'},
+    {q:'من خصائص النص العلمي:',o:['استخدام الأدلة والبراهين','اعتماد التشبيهات','ضرب الأمثلة'],a:0,w:'يعتمد النص العلمي على الأدلة والبراهين والحجج المنطقية، لا على التشبيهات والخيال.'},
+    {q:'من المواضع التي يجب فيها وصل الكلمات:',o:['كلمة (ابن) بين علمين','تأخر حرف الجر عن مَنْ الاستفهامية','كل كلمتين دُمجتا في اللفظ للدلالة على مسمى واحد مثل: بعلبك'],a:2,w:'تُوصل الكلمتان إذا دُمجتا للدلالة على مسمى واحد مثل «بعلبك». أما «ابن» بين علمين فتُحذف ألفها، وحرف الجر إذا تقدّم على «مَنْ» الاستفهامية وُصل بها مثل: ممّن.'},
+    {q:'تُكتب الألف المتطرفة على صورة (ى) في كلمة «اهتدى»:',o:['أصل الألف واو','أصل الألف ياء','زادت عن ثلاثة أحرف'],a:2,w:'«اهتدى» زادت على ثلاثة أحرف، فتُكتب ألفها المتطرفة على صورة الياء.'},
+    {q:'تُكتب الألف المتطرفة على صورة (ا) في كلمة «أعيا»:',o:['أكثر من ثلاثة أحرف','أصل ألفها واو','لأنها سُبقت بياء'],a:2,w:'سُبقت الألف بياء في «أعيا» فكُتبت قائمة (ا) حتى لا تجتمع ياءان.'},
+    {q:'ما أطول السفر! كلمة <b>السفر</b> متعجَّب منه:',o:['مجرور','مرفوع','منصوب'],a:2,w:'المتعجَّب منه في صيغة «ما أفعله» مفعول به منصوب.'},
+    {q:'«في المكتبة 15 طالبة». اكتب الأعداد بالألفاظ:',o:['خمس عشر طالبةً','خمسة عشرة طالبة','خمس عشرة طالبة'],a:2,w:'العدد ١٥ مع المعدود المؤنث: «خمس عشرة طالبة»؛ الجزء الأول يخالف المعدود والثاني يوافقه.'},
+    {q:'انقضى محرم ثم صفر. كلمة <b>صفر</b> معطوف:',o:['منصوب','مرفوع','مجرور'],a:1,w:'«صفر» معطوف على «محرم» وهو فاعل مرفوع، والمعطوف يتبع المعطوف عليه في الإعراب.'},
+    {q:'أعجبت بالمدرسة فصولها. نوع البدل هنا:',o:['مطابق','بعض من كل','اشتمال'],a:1,w:'«فصولها» جزء حقيقي من المدرسة، فالبدل بعض من كل.'},
+    {q:'التابع المقصود بالحكم بلا واسطة:',o:['النعت','البدل','العطف'],a:1,w:'هذا تعريف البدل: تابع مقصود بالحكم بلا واسطة.'},
+    {q:'قال تعالى: «تُسقى من عين آنية». كلمة <b>آنية</b> في الآية الكريمة:',o:['بدل','صفة','توكيد'],a:1,w:'«آنية» صفة (نعت) لكلمة «عين»، أي شديدة الحرارة.'},
+    {q:'قراءة ما وراء السطور هي:',o:['القراءة البصرية','القراءة الجهرية','القراءة النقدية والإبداعية'],a:2,w:'قراءة ما وراء السطور هي المستوى النقدي والإبداعي من مستويات القراءة.'},
+    {q:'جاء الطلاب كلُّهم. كلمة <b>كلهم</b>:',o:['توكيد معنوي','بدل','نعت'],a:0,w:'«كلهم» توكيد معنوي مرفوع، أكّد «الطلاب» ورفع احتمال مجيء بعضهم فقط.'},
+    {q:'نجح الطلاب إلا طالباً. كلمة <b>طالباً</b>:',o:['مستثنى منصوب','فاعل مرفوع','بدل مجرور'],a:0,w:'المستثنى بـ«إلا» في الكلام التام المثبت واجب النصب: «طالباً» مستثنى منصوب.'},
+    {q:'«في الفصل 12 طالبة». اكتب العدد بالألفاظ:',o:['اثنتا عشرة طالبة','اثنا عشر طالبة','اثنتي عشرة طالبة'],a:0,w:'العدد ١٢ مع المعدود المؤنث: «اثنتا عشرة طالبة»؛ جزآه يوافقان المعدود في التأنيث.'},
+    {q:'كلمة كُتبت ألفها المتطرفة قائمة (ا) لأن أصلها واو:',o:['دعا','رمى','سعى'],a:0,w:'«دعا» أصل ألفها واو (يدعو)، فكُتبت قائمة. أما «رمى وسعى» فأصل ألفهما ياء.'},
+    {q:'التمييز بين الحقيقة والرأي من مهارات:',o:['الفهم الحرفي','النقد','التلخيص'],a:1,w:'التمييز بين الحقيقة والرأي من مهارات النقد في القراءة.'}
+  ];
+  var TF=[
+    {s:'تُزاد الواو خطاً لا لفظاً في كلمة (عمرو).',a:true,w:'تُزاد الواو في «عمرو» خطاً للتمييز بينها وبين «عمر»، ولا تُنطق.'},
+    {s:'فُتحت مصر في عهد الفاروق عمر. نوع البدل في الجملة بدل مطابق.',a:true,w:'«عمر» بدل مطابق من «الفاروق» لأنه هو نفسه.'},
+    {s:'تُحذف همزة ابن إذا وقعت بين علمين الثاني أبٌ للأول.',a:true,w:'تُحذف ألف «ابن» إذا وقعت بين علمين الثاني أبٌ للأول، مثل: محمد بن عبدالله.'},
+    {s:'من وسائل الإقناع الإثبات بالأدلة.',a:true,w:'الإثبات بالأدلة والبراهين من أهم وسائل الإقناع.'},
+    {s:'حضر الطلاب ما عدا طالباً. أداة الاستثناء هنا فعل.',a:true,w:'«ما عدا» أداة استثناء فعلية، وما بعدها مفعول به منصوب.'},
+    {s:'تأملت فيما حولي. لم تُحذف ألف ما لأنها موصولة.',a:true,w:'«ما» هنا موصولة فلا تُحذف ألفها، وإنما تُحذف مع «ما» الاستفهامية إذا تقدّمها حرف جر مثل: فيمَ؟'},
+    {s:'بنى المهندس بناءًا. الجملة صحيحة إملائياً.',a:false,w:'الصواب: «بناءً» بلا ألف بعد الهمزة، لأن الهمزة سُبقت بألف.'},
+    {s:'من سمات الشخصية التحليلية أخذ فكرة عامة من الموضوع أولاً.',a:false,w:'أخذ الفكرة العامة أولاً من سمات الشخصية الشمولية، أما الشخصية التحليلية فتهتم بالتفاصيل وتحليل النص إلى عناصره.'},
+    {s:'الحقيقة: هي ما يراه الكاتب ويشير إليه بقوله أظن أو أعتقد.',a:false,w:'هذا تعريف الرأي، أما الحقيقة فهي ما ثبتت صحته بالدليل.'},
+    {s:'من نماذج التأثير: الإقناع، والتفاوض.',a:true,w:'الإقناع والتفاوض من نماذج التأثير في التواصل الشفهي.'},
+    {s:'من أمثلة الاتساق في مسار التفكير أو الاستنتاج: الاستشهاد على قضية بشاهد لا يثبتها.',a:false,w:'الاستشهاد بشاهد لا يثبت القضية خلل في الاتساق، لا مثال عليه.'},
+    {s:'تؤدي قراءة ما بين السطور إلى الفهم الحرفي للنص.',a:false,w:'قراءة ما بين السطور تؤدي إلى الفهم الاستنتاجي، أما الفهم الحرفي فهو قراءة السطور.'},
+    {s:'من مهارات النقد: القدرة على معرفة المعاني الصريحة والظاهرة في النص.',a:false,w:'معرفة المعاني الصريحة فهم حرفي، أما النقد فمن مهاراته التمييز بين الحقيقة والرأي وكشف التحيز وتقويم الأدلة.'},
+    {s:'من إستراتيجيات كشف الكذب ارتفاع نبرة الصوت أو التلعثم.',a:true,w:'ارتفاع نبرة الصوت والتلعثم من العلامات التي قد تدل على الكذب.'},
+    {s:'من العوامل التي تعيق الفهم القرائي: اعتماد النص على الخيالات المجنّحة أو الإغراق في الرمزية.',a:true,w:'الإغراق في الخيال والرمزية من العوامل التي تعيق الفهم القرائي.'},
+    {s:'النعت يتبع المنعوت في الإعراب رفعاً ونصباً وجراً.',a:true,w:'النعت تابع يتبع المنعوت في الإعراب والتعريف والتنكير وغيرها.'},
+    {s:'العدد 13 يوافق المعدود في جزأيه تذكيراً وتأنيثاً.',a:false,w:'في العدد ١٣ الجزء الأول يخالف المعدود والثاني يوافقه: ثلاثة عشر طالباً، وثلاث عشرة طالبة.'},
+    {s:'من خصائص الوصف العلمي الدقة والموضوعية والبعد عن الخيال.',a:true,w:'الوصف العلمي دقيق موضوعي يعتمد على الحقائق والأدلة، لا على الخيال والعاطفة.'},
+    {s:'تُكتب «مما» موصولة لأن حرف الجر دخل على «ما» الموصولة.',a:true,w:'«مما» أصلها «من + ما» الموصولة، وتُكتب موصولة.'},
+    {s:'من ألفاظ التوكيد المعنوي: نفس وعين وكل وجميع.',a:true,w:'ألفاظ التوكيد المعنوي: النفس والعين وكل وجميع وكلا وكلتا، وتتصل بضمير يعود على المؤكَّد.'}
+  ];
+  var TOTAL=MCQ.length+TF.length+9;
+  var answered=0, correct=0;
+  var scoreEl=document.getElementById('kafScore');
+  var progEl=document.getElementById('kafProgress');
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+  function update(){
+    scoreEl.textContent='أجبت عن '+ar(answered)+' من '+ar(TOTAL)+' — الصحيح: '+ar(correct);
+    progEl.style.width=(TOTAL?Math.round(answered/TOTAL*100):0)+'%';
+    if(answered>=TOTAL){
+      var pct=Math.round(correct/TOTAL*100);
+      document.getElementById('kafFinalScore').textContent='درجتك: '+ar(correct)+' من '+ar(TOTAL)+' ('+ar(pct)+'٪)';
+      document.getElementById('kafFinalMsg').textContent=
+        pct>=90?'ممتاز! أتقنت أوراق العمل، بارك الله فيك.':
+        pct>=75?'جيد جداً، راجع الشرح في الأسئلة التي أخطأت فيها وستصل إلى الإتقان.':
+        pct>=50?'بداية طيبة، راجع الدروس ثم أعد حل أوراق العمل مرة أخرى.':
+        'لا بأس، راجع الشرح أسفل كل سؤال ثم أعد حل أوراق العمل، وستتحسن درجتك بإذن الله.';
+      document.getElementById('kafFinal').classList.add('show');
+    }
+  }
+  function verdictHtml(ok){
+    return (ok?CHECK:CROSS)+'<span>'+(ok?'إجابة صحيحة، أحسنت':'إجابة خاطئة')+'</span>';
+  }
+  function renderChoice(container, items, isTf){
+    items.forEach(function(item, idx){
+      var box=document.createElement('div'); box.className='fq-item';
+      var num=document.createElement('span'); num.className='fq-num';
+      num.textContent='السؤال '+ar(idx+1); box.appendChild(num);
+      var q=document.createElement('p'); q.className='question';
+      q.innerHTML=isTf?item.s:item.q; box.appendChild(q);
+      var opts=document.createElement('div');
+      opts.className='options kaf-options'+(isTf?' tf':'');
+      var labels=isTf?['صح','خطأ']:item.o;
+      var rightIdx=isTf?(item.a?0:1):item.a;
+      var fb=document.createElement('div'); fb.className='feedback'; fb.setAttribute('aria-live','polite');
+      labels.forEach(function(label, oi){
+        var btn=document.createElement('button'); btn.type='button'; btn.className='opt';
+        var letter=document.createElement('span'); letter.className='letter';
+        letter.textContent=isTf?(oi===0?'✓':'✕'):LETTERS[oi];
+        var text=document.createElement('span'); text.textContent=label;
+        var mark=document.createElement('span'); mark.className='mark';
+        mark.innerHTML=oi===rightIdx?CHECK:CROSS;
+        btn.appendChild(letter); btn.appendChild(text); btn.appendChild(mark);
+        btn.addEventListener('click', function(){
+          var ok=oi===rightIdx;
+          Array.prototype.forEach.call(opts.children, function(b, bi){
+            b.disabled=true;
+            if(bi===rightIdx) b.classList.add('correct');
+            else if(bi===oi) b.classList.add('wrong');
+            else b.classList.add('dim');
+          });
+          fb.className='feedback show '+(ok?'good':'bad');
+          fb.innerHTML='<div class="verdict">'+verdictHtml(ok)+'</div><p class="explain"></p>';
+          fb.querySelector('.explain').textContent=item.w;
+          answered++; if(ok) correct++; update();
+        });
+        opts.appendChild(btn);
+      });
+      box.appendChild(opts); box.appendChild(fb);
+      container.appendChild(box);
+    });
+  }
+  var mcqBox=document.getElementById('kafMcq');
+  var tfBox=document.getElementById('kafTf');
+  var writtenBoxes=Array.prototype.slice.call(document.querySelectorAll('#kafayat2 .fq-item'));
+  function shuffleArr(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function tagBox(box, label, n){
+    var num=box.querySelector('.fq-num');
+    if(!num) return;
+    num.textContent='السؤال '+ar(n);
+    var tag=box.querySelector('.fq-type');
+    if(!tag){ tag=document.createElement('span'); tag.className='fq-type'; num.parentNode.insertBefore(tag, num.nextSibling); }
+    tag.textContent=label;
+  }
+  function renderAll(){
+    mcqBox.innerHTML=''; tfBox.innerHTML='';
+    renderChoice(mcqBox, MCQ, false);
+    renderChoice(tfBox, TF, true);
+    var entries=[];
+    Array.prototype.forEach.call(tfBox.querySelectorAll('.fq-item'), function(box){ entries.push({box:box,label:'صح أم خطأ؟'}); });
+    Array.prototype.forEach.call(mcqBox.querySelectorAll('.fq-item'), function(box){ entries.push({box:box,label:'اختر الإجابة الصحيحة'}); });
+    writtenBoxes.forEach(function(box){ entries.push({box:box,label:'أجب حسب المطلوب'}); });
+    shuffleArr(entries);
+    var all=document.getElementById('kaf2All');
+    all.innerHTML='';
+    entries.forEach(function(e,i){ tagBox(e.box,e.label,i+1); all.appendChild(e.box); });
+  }
+  function norm(s){
+    return (s||'').replace(/[ً-ٰٟـ]/g,'')
+      .replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+      .replace(/[«»"'.،؛:؟!()]/g,' ').replace(/\s+/g,' ').trim();
+  }
+  function val(id){return norm(document.getElementById(id).value);}
+  var WRITTEN={
+    a:{fb:'kafFbA', inputs:['kafWA'], test:function(){
+      var v=val('kafWA'); return v.indexOf('يحيي بن زكريا')>-1; }},
+    b:{fb:'kafFbB', inputs:['kafWB1','kafWB2','kafWB3','kafWB4'], test:function(){
+      var v1=val('kafWB1'), v2=val('kafWB2'), v3=val('kafWB3'), v4=val('kafWB4');
+      var ok1=v1.indexOf('حرفي')>-1||(v1.indexOf('سطور')>-1&&v1.indexOf('بين')<0&&v1.indexOf('وراء')<0);
+      var ok2=v2.indexOf('استنتاج')>-1||v2.indexOf('تفسير')>-1||v2.indexOf('بين السطور')>-1;
+      var ok3=v3.indexOf('نقد')>-1;
+      var ok4=v4.indexOf('ابداع')>-1||v4.indexOf('إبداع')>-1;
+      return ok1&&ok2&&ok3&&ok4; }},
+    c:{fb:'kafFbC', inputs:['kafWC1','kafWC2'], test:function(){
+      return val('kafWC1').indexOf('فاعل')>-1&&val('kafWC2').indexOf('بدل')>-1; }},
+    d:{fb:'kafFbD', inputs:['kafWD'], test:function(){
+      return val('kafWD').indexOf('كلاهما')>-1; }},
+    e:{fb:'kafFbE', inputs:['kafWE'], test:function(){
+      var v=val('kafWE'); return v.indexOf('نفسه')>-1||v.indexOf('عينه')>-1; }},
+    f:{fb:'kafFbF', inputs:['kafWF'], test:function(){
+      var v=val('kafWF'); return v.indexOf('مستثني')>-1&&v.indexOf('منصوب')>-1; }},
+    g:{fb:'kafFbG', inputs:['kafWG'], test:function(){
+      return val('kafWG').indexOf('ثلاثه عشر')>-1; }},
+    h:{fb:'kafFbH', inputs:['kafWH'], test:function(){
+      var v=val('kafWH'); return v.indexOf('ان شاء')>-1&&v.indexOf('انشاء')<0; }},
+    i:{fb:'kafFbI', inputs:['kafWI'], test:function(){
+      return val('kafWI').indexOf('اشتمال')>-1; }}
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-kaf-check]'), function(btn){
+    btn.addEventListener('click', function(){
+      var spec=WRITTEN[btn.getAttribute('data-kaf-check')];
+      if(!spec||btn.disabled) return;
+      var ok=false;
+      try{ ok=!!spec.test(); }catch(e){ ok=false; }
+      spec.inputs.forEach(function(id){ document.getElementById(id).disabled=true; });
+      btn.disabled=true;
+      var fb=document.getElementById(spec.fb);
+      fb.classList.add('show', ok?'good':'bad');
+      fb.querySelector('.verdict').innerHTML=verdictHtml(ok);
+      answered++; if(ok) correct++; update();
+    });
+  });
+  document.getElementById('kafReset').addEventListener('click', function(){
+    answered=0; correct=0;
+    renderAll();
+    Object.keys(WRITTEN).forEach(function(k){
+      var spec=WRITTEN[k];
+      spec.inputs.forEach(function(id){
+        var el=document.getElementById(id); el.disabled=false; el.value='';
+      });
+      var fb=document.getElementById(spec.fb);
+      fb.className='feedback';
+      fb.querySelector('.verdict').innerHTML='';
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-kaf-check]'), function(b){ b.disabled=false; });
+    document.getElementById('kafFinal').classList.remove('show');
+    update();
+    document.getElementById('kafayat').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  renderAll();
+  update();
+})();
+</script>
+
+
+  <section class="card kaf-card" id="physics3" aria-label="أوراق عمل فيزياء — ثالث ثانوي">
+    <button type="button" class="ws-back" data-ws-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>اختيار ورقة عمل أخرى</button>
+    <div class="kaf-top">
+      <h3>أوراق عمل فيزياء — ثالث ثانوي</h3>
+      <span class="kaf-score" id="physScore">أجبت عن ٠ من ١٠٦</span>
+      <button type="button" class="kaf-reset" id="physReset">إعادة الحل</button>
+    </div>
+    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="physProgress"></div></div>
+    <div id="physAll"></div>
+    <div id="physTerms" style="display:none"></div>
+    <div id="physProblems" style="display:none"></div>
+    <div id="physTf" style="display:none"></div>
+    <div id="physMatch" style="display:none"></div>
+    <button type="button" class="kaf-check kaf-match-check" id="physMatchCheck" style="display:none">صحّح التوصيل</button>
+    <div class="feedback" id="physMatchFb" aria-live="polite" style="display:none"><div class="verdict"></div><p class="explain"></p></div>
+    <div id="physMcq" style="display:none"></div>
+    <div id="physMap" style="display:none"></div>
+
+    <div class="kaf-final" id="physFinal" aria-live="polite">
+      <div class="kaf-final-score" id="physFinalScore"></div>
+      <p id="physFinalMsg"></p>
+    </div>
+  </section>
+<script>
+(function(){
+  var LETTERS=['أ','ب','ج','د'];
+  var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  var CROSS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  function norm(s){
+    return (s||'').replace(/[ً-ٰٟـ]/g,'')
+      .replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+      .replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);})
+      .replace(/[«»"'.،؛:؟!()]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+  }
+  function has(v,keys){ for(var i=0;i<keys.length;i++){ if(v.indexOf(keys[i])>-1) return true; } return false; }
+  function num(v){ var m=v.replace(',','.').match(/[0-9]+(\.[0-9]+)?/); return m?parseFloat(m[0]):NaN; }
+
+  var TERM_OPTS=['الانعكاس','التدفق الضوئي','الزمن الدوري','قوة التماسك','التأريض','الموجة المستعرضة','السعة','الحيود','الانكسار','التوتر السطحي','الخاصية الشعرية','الاستضاءة','الاستقطاب','المادة الموصلة','الكهرباء الساكنة','التردد'];
+  var TERMS=[
+    {q:'معدل انبعاث طاقة الضوء من المصدر الضوئي.',a:'التدفق الضوئي',w:'<b>التدفق الضوئي</b> هو معدل انبعاث طاقة الضوء من المصدر الضوئي، ويُقاس باللومن.'},
+    {q:'عملية ارتداد الضوء عن مساره الأصلي بسبب اصطدامه بسطح عاكس.',a:'الانعكاس',w:'<b>الانعكاس</b> هو ارتداد الضوء عن مساره الأصلي عند اصطدامه بسطح عاكس.'},
+    {q:'قوة تجاذب كهرومغناطيسية بين جزيئات المادة بعضها مع بعض.',a:'قوة التماسك',w:'<b>قوة التماسك</b> قوة تجاذب كهرومغناطيسية بين جزيئات المادة الواحدة بعضها مع بعض.'},
+    {q:'هي الإزاحة القصوى للموجة عن موضع سكونها أو اتزانها.',a:'السعة',w:'<b>السعة</b> هي الإزاحة القصوى للموجة عن موضع سكونها أو اتزانها، ورمزها A.'},
+    {q:'عملية توصيل جسم بالأرض للتخلص من الشحنات الفائضة.',a:'التأريض',w:'<b>التأريض</b> توصيل الجسم بالأرض للتخلص من الشحنات الفائضة، فيصبح فرق الجهد بينه وبين الأرض صفراً.'},
+    {q:'موجة ميكانيكية تتذبذب عمودياً على اتجاه حركة الموجة.',a:'الموجة المستعرضة',w:'<b>الموجة المستعرضة</b> تتذبذب جسيماتها عمودياً على اتجاه انتشار الموجة.'},
+    {q:'الزمن اللازم لإكمال دورة كاملة.',a:'الزمن الدوري',w:'<b>الزمن الدوري</b> هو الزمن اللازم لإكمال دورة كاملة، ورمزه T، وهو مقلوب التردد.'},
+    {q:'انحناء الموجات حول حواف الحواجز أو انتشارها بعد مرورها بفتحة ضيقة.',a:'الحيود',w:'<b>الحيود</b> هو انحناء الموجات حول حواف الحواجز أو انتشارها بعد مرورها بفتحة ضيقة.'},
+    {q:'تغيّر اتجاه الضوء عند انتقاله من وسط إلى وسط آخر مختلف في الكثافة الضوئية.',a:'الانكسار',w:'<b>الانكسار</b> تغيّر اتجاه الضوء عند انتقاله بين وسطين مختلفين في الكثافة الضوئية بسبب تغيّر سرعته.'},
+    {q:'ميل سطح السائل إلى التقلص وأخذ أصغر مساحة ممكنة.',a:'التوتر السطحي',w:'<b>التوتر السطحي</b> ميل سطح السائل إلى التقلص وأخذ أصغر مساحة ممكنة، وبه تقف النملة على سطح الماء.'},
+    {q:'ارتفاع السائل أو انخفاضه في الأنابيب الضيقة جداً.',a:'الخاصية الشعرية',w:'<b>الخاصية الشعرية</b> ارتفاع السائل أو انخفاضه في الأنابيب الضيقة جداً نتيجة قوى التماسك والتلاصق.'},
+    {q:'كمية التدفق الضوئي الساقط على وحدة المساحة من السطح.',a:'الاستضاءة',w:'<b>الاستضاءة</b> كمية التدفق الضوئي الساقط على وحدة المساحة، وتُقاس باللوكس.'},
+    {q:'إنتاج ضوء يتذبذب في مستوى واحد.',a:'الاستقطاب',w:'<b>الاستقطاب</b> هو إنتاج ضوء يتذبذب في مستوى واحد فقط.'},
+    {q:'المادة التي تسمح بانتقال الشحنات الكهربائية خلالها بسهولة.',a:'المادة الموصلة',w:'<b>المادة الموصلة</b> تسمح بانتقال الشحنات الكهربائية خلالها بسهولة، مثل النحاس والألمنيوم.'},
+    {q:'دراسة الشحنات الكهربائية التي تتجمع وتحتجز في مكان ما.',a:'الكهرباء الساكنة',w:'<b>الكهرباء الساكنة</b> هي دراسة الشحنات الكهربائية التي تتجمع وتحتجز في مكان ما.'}
+  ];
+  var PROBLEMS=[
+    {q:'(ب) ما مقدار قوة الطفو المؤثرة في كرة وزنها 26.0 N إذا كانت تطفو على سطح ماء عذب؟',
+     inputs:[{label:'قوة الطفو (بالنيوتن):',ph:'اكتب مقدار قوة الطفو'}],
+     test:function(v){return Math.abs(num(v[0])-26)<0.6;},
+     w:'الجسم الطافي في حالة اتزان، فقوة الطفو تساوي وزنه: <b>F<sub>ط</sub> = 26.0 N</b> إلى أعلى.'},
+    {q:'(ج) يقف طفل طوله 50 cm على بعد 3 m من مرآة مستوية وينظر إلى صورته. احسب: ١) طول صورته، ٢) بعد الصورة عن المرآة.',
+     inputs:[{label:'١) طول الصورة (cm):',ph:'اكتب طول الصورة'},{label:'٢) بعد الصورة عن المرآة (m):',ph:'اكتب بعد الصورة'}],
+     test:function(v){return Math.abs(num(v[0])-50)<1 && Math.abs(num(v[1])-3)<0.2;},
+     w:'في المرآة المستوية طول الصورة يساوي طول الجسم = <b>50 cm</b>، وبعد الصورة عن المرآة يساوي بعد الجسم عنها = <b>3 m</b> خلف المرآة، والصورة خيالية معتدلة معكوسة جانبياً.'},
+    {q:'(د) وُضع جسم على بعد 30 cm من عدسة محدبة، بعدها البؤري 15 cm. أوجد بعد الصورة المتكونة.',
+     inputs:[{label:'بعد الصورة (cm):',ph:'اكتب بعد الصورة'}],
+     test:function(v){return Math.abs(num(v[0])-30)<1;},
+     w:'من قانون العدسات: 1/d<sub>i</sub> = 1/f − 1/d<sub>o</sub> = 1/15 − 1/30 = 1/30، إذن بعد الصورة <b>d<sub>i</sub> = 30 cm</b> على الجانب الآخر من العدسة، والصورة حقيقية مقلوبة مساوية للجسم.'},
+    {q:'(هـ) علّل: تطفو السفينة المصنوعة من الفولاذ على سطح الماء؟',
+     inputs:[{ph:'اكتب التعليل'}],
+     test:function(v){return has(v[0],['كثاف','ازاح','مزاح','طفو','تجويف','مجوف','حجم','وزن الماء']);},
+     w:'لأن جسم السفينة مجوّف، فمتوسط كثافتها (كتلتها على حجمها الكلي بما فيه الهواء) أقل من كثافة الماء، فتزيح حجماً من الماء وزنه يساوي وزنها، فتتساوى قوة الطفو مع وزنها وتطفو.'},
+    {q:'(و) موجة ترددها 5 Hz وطولها الموجي 2 m. احسب سرعة انتشارها.',
+     inputs:[{label:'سرعة الموجة (m/s):',ph:'اكتب سرعة الموجة'}],
+     test:function(v){return Math.abs(num(v[0])-10)<0.6;},
+     w:'سرعة الموجة v = λf = 2 × 5 = <b>10 m/s</b>.'},
+    {q:'(ز) موجة ترددها 4 Hz. احسب زمنها الدوري.',
+     inputs:[{label:'الزمن الدوري (s):',ph:'اكتب الزمن الدوري'}],
+     test:function(v){return Math.abs(num(v[0])-0.25)<0.05;},
+     w:'الزمن الدوري T = 1/f = 1/4 = <b>0.25 s</b>.'},
+    {q:'(ح) تؤثر قوة مقدارها 200 N عمودياً على سطح مساحته 0.5 m². احسب الضغط المؤثر على السطح.',
+     inputs:[{label:'الضغط (Pa):',ph:'اكتب مقدار الضغط'}],
+     test:function(v){return Math.abs(num(v[0])-400)<10;},
+     w:'الضغط P = F/A = 200 ÷ 0.5 = <b>400 Pa</b>.'},
+    {q:'(ط) مرآة مقعرة بعدها البؤري 10 cm. ما بعد مركز تكوّرها عن قطبها؟',
+     inputs:[{label:'بعد مركز التكور (cm):',ph:'اكتب بعد مركز التكور'}],
+     test:function(v){return Math.abs(num(v[0])-20)<1;},
+     w:'مركز التكور يبعد عن قطب المرآة ضعف البعد البؤري: 2 × 10 = <b>20 cm</b>.'},
+    {q:'(ي) علّل: يبدو القلم مكسوراً عند وضعه مائلاً في كوب ماء؟',
+     inputs:[{ph:'اكتب التعليل'}],
+     test:function(v){return has(v[0],['انكسار','سرعه الضوء','الكثافه الضوئيه']);},
+     w:'بسبب <b>انكسار</b> الضوء: الأشعة القادمة من الجزء المغمور تغيّر اتجاهها عند انتقالها من الماء إلى الهواء لاختلاف سرعة الضوء في الوسطين، فيبدو الجزء المغمور مزاحاً عن موضعه الحقيقي.'},
+    {q:'(ك) علّل: يجب أن تكون شحنة الاختبار صغيرة جداً؟',
+     inputs:[{ph:'اكتب التعليل'}],
+     test:function(v){return has(v[0],['توزيع','مجال']);},
+     w:'حتى لا تؤثر شحنة الاختبار في <b>توزيع الشحنات</b> على الجسم المشحون، فلا تغيّر <b>المجال الكهربائي</b> المراد قياسه.'},
+    {q:'(ل) ما مقدار استطالة نابض عند تعليق جسم وزنه 18 N في نهايته، إذا كان ثابت النابض يساوي 56 N/m؟',
+     inputs:[{label:'استطالة النابض (m):',ph:'اكتب مقدار الاستطالة'}],
+     test:function(v){return Math.abs(num(v[0])-0.32)<0.04;},
+     w:'من قانون هوك: x = F/k = 18 ÷ 56 ≈ <b>0.32 m</b> (أي نحو 32 cm).'},
+    {q:'(م) يُكتب على مرايا السيارة الجانبية المستخدمة للنظر إلى الخلف التحذير: «الأجسام في المرآة أقرب مما تبدو عليه». ١) ما نوع هذه المرايا؟ ٢) بمَ تمتاز عن غيرها؟',
+     inputs:[{label:'١) نوع المرآة:',ph:'اكتب نوع المرآة'},{label:'٢) بمَ تمتاز؟',ph:'اكتب ما تمتاز به'}],
+     test:function(v){return has(v[0],['محدبه']) && has(v[1],['واسع','مصغره','خياليه','رويه']);},
+     w:'هي مرايا <b>محدبة</b>، وتمتاز بـ<b>مجال رؤية واسع</b> وتكوّن صورة خيالية معتدلة مصغرة، لذلك تبدو الأجسام أبعد مما هي عليه في الحقيقة.'}
+  ];
+  var TF=[
+    {s:'الضغط في مركز الشمس أكبر من الضغط في مركز الأرض.',a:true,w:'صحيحة: كتلة الشمس وحجمها أكبر بكثير، فضغط مركزها أكبر من ضغط مركز الأرض.'},
+    {s:'موجات الصوت تنتقل في الفراغ.',a:false,w:'خاطئة: الصوت موجات ميكانيكية تحتاج إلى وسط مادي، فلا تنتقل في الفراغ.'},
+    {s:'حسب قانون شارلز كلما زادت درجة حرارة الغاز زاد حجمه.',a:true,w:'صحيحة عند ثبوت الضغط: حجم الغاز يتناسب طردياً مع درجة حرارته المطلقة.'},
+    {s:'عند تراكب الألوان الأساسية (الأحمر والأخضر والأزرق) يتكون اللون الأبيض.',a:true,w:'صحيحة: تراكب أضواء الألوان الأساسية الثلاثة يعطي الضوء الأبيض.'},
+    {s:'فرق الجهد الكهربائي بين أي نقطتين على المسار الدائري يساوي صفراً.',a:true,w:'صحيحة: النقطتان على المسار الدائري حول الشحنة على البعد نفسه منها، فجهدهما متساوٍ وفرق الجهد بينهما صفر.'},
+    {s:'القرص المدمج CD أو DVD يعمل عمل محزوز انعكاس.',a:true,w:'صحيحة: سطح القرص المدمج يعمل عمل محزوز انعكاس فيحلّل الضوء إلى ألوانه.'},
+    {s:'الاستضاءة تزداد بزيادة المسافة بين المصدر الضوئي والسطح.',a:false,w:'خاطئة: الاستضاءة تقل بزيادة المسافة، وتتناسب عكسياً مع مربع المسافة بين المصدر والسطح.'},
+    {s:'في الانعكاس غير المنتظم زاوية السقوط تساوي زاوية الانعكاس.',a:true,w:'صحيحة لكل شعاع على حدة: قانون الانعكاس يتحقق عند كل نقطة، لكن خشونة السطح تجعل الأشعة المنعكسة في اتجاهات مختلفة.'},
+    {s:'التدفق الضوئي معدل انبعاث طاقة الضوء من المصدر الضوئي.',a:true,w:'صحيحة: هذا تعريف التدفق الضوئي، ووحدته اللومن.'},
+    {s:'الحيود لا يؤثر في تشكيل قوس المطر.',a:true,w:'صحيحة: يتشكل قوس المطر بالانكسار والانعكاس والتشتت داخل قطرات الماء، ولا دخل للحيود فيه.'},
+    {s:'الوحدة المعيارية للشحنة الكهربائية في النظام SI هي كولوم.',a:true,w:'صحيحة: وحدة الشحنة الكهربائية في النظام الدولي SI هي الكولوم (C).'},
+    {s:'سرعة الموجة تساوي حاصل ضرب ترددها في طولها الموجي.',a:true,w:'صحيحة: v = λf، سرعة الموجة تساوي الطول الموجي مضروباً في التردد.'},
+    {s:'العدسة المقعرة تجمع الأشعة المتوازية الساقطة عليها في بؤرة حقيقية.',a:false,w:'خاطئة: العدسة المقعرة مفرّقة للأشعة، أما التي تجمعها في بؤرة حقيقية فهي العدسة المحدبة.'},
+    {s:'يزداد ضغط المائع كلما زاد العمق داخل المائع.',a:true,w:'صحيحة: P = ρgh، فيتناسب ضغط المائع طردياً مع العمق.'},
+    {s:'الشحنات الكهربائية المتشابهة تتجاذب.',a:false,w:'خاطئة: الشحنات المتشابهة تتنافر، والمختلفة تتجاذب.'},
+    {s:'وحدة قياس التردد في النظام الدولي هي الهرتز.',a:true,w:'صحيحة: يُقاس التردد بالهرتز (Hz)، وهو عدد الاهتزازات الكاملة في الثانية.'},
+    {s:'بيّنت تجربة مليكان أن الشحنة مكمّاة.',a:true,w:'صحيحة: أثبتت تجربة مليكان (قطرة الزيت) أن الشحنة مكمّاة، أي مضاعفات صحيحة لشحنة الإلكترون.'},
+    {s:'سرعة الضوء تتناسب عكسياً مع الطول الموجي عند ثبوت التردد.',a:false,w:'خاطئة: من العلاقة v = λf تتناسب سرعة الضوء طردياً مع الطول الموجي عند ثبوت التردد.'},
+    {s:'التردد من خصائص الموجات الصوتية التي لا تتأثر بالوسط المتحركة فيه.',a:true,w:'صحيحة: تردد الموجة الصوتية يحدده المصدر ولا يتغير بتغيّر الوسط، وإنما تتغير سرعتها وطولها الموجي.'},
+    {s:'اللزوجة مقياس الاحتكاك الداخلي للسائل.',a:true,w:'صحيحة: اللزوجة هي مقياس الاحتكاك الداخلي بين طبقات السائل، وتقاوم انسيابه.'},
+    {s:'الزمن الدوري مقلوب التردد.',a:true,w:'صحيحة: T = 1/f، فالزمن الدوري هو مقلوب التردد.'}
+  ];
+  var MATCH_OPTS=['مبدأ برنولي','قياس الطول الموجي','مشي النملة على سطح الماء','مستوى الصوت','علاج قصر النظر','التردد','قياس شدة التيار','قياس فرق الجهد','علاج طول النظر','المكبس الهيدروليكي','قوة الطفو','قياس الضغط','قياس تسارع الجاذبية'];
+  var MATCH=[
+    {q:'المطياف',a:'قياس الطول الموجي',w:'المطياف يُستخدم لقياس الطول الموجي للضوء.'},
+    {q:'المرذاذ',a:'مبدأ برنولي',w:'المرذاذ تطبيق على مبدأ برنولي: زيادة سرعة الهواء تخفض ضغطه فيندفع السائل.'},
+    {q:'الديسيبل',a:'مستوى الصوت',w:'الديسيبل وحدة قياس مستوى الصوت (شدة الصوت).'},
+    {q:'التوتر السطحي',a:'مشي النملة على سطح الماء',w:'مشي النملة على سطح الماء سببه التوتر السطحي للماء.'},
+    {q:'العدسة المقعرة',a:'علاج قصر النظر',w:'العدسة المقعرة تُستخدم لعلاج قصر النظر لأنها تفرّق الأشعة.'},
+    {q:'الأميتر',a:'قياس شدة التيار',w:'الأميتر جهاز قياس شدة التيار الكهربائي، ويُوصل في الدائرة على التوالي.'},
+    {q:'الفولتميتر',a:'قياس فرق الجهد',w:'الفولتميتر جهاز قياس فرق الجهد الكهربائي، ويُوصل في الدائرة على التوازي.'},
+    {q:'العدسة المحدبة',a:'علاج طول النظر',w:'العدسة المحدبة تُستخدم لعلاج طول النظر لأنها تجمع الأشعة.'},
+    {q:'مبدأ باسكال',a:'المكبس الهيدروليكي',w:'المكبس الهيدروليكي تطبيق على مبدأ باسكال في نقل الضغط في الموائع المحصورة.'},
+    {q:'مبدأ أرخميدس',a:'قوة الطفو',w:'مبدأ أرخميدس يفسّر قوة الطفو: تساوي وزن المائع المزاح.'},
+    {q:'البارومتر',a:'قياس الضغط',w:'البارومتر جهاز يُستخدم لقياس الضغط الجوي.'}
+  ];
+  var MCQ=[
+    {q:'معظم مكونات النجوم والمجرات تكون في حالة؟',o:['جامدة','غازية','سائلة','بلازما'],a:3,w:'معظم مكونات النجوم والمجرات في حالة <b>بلازما</b>، وهي الحالة الرابعة للمادة.'},
+    {q:'أصغر حجم وأكبر كثافة للماء عند درجة حرارة؟',o:['0 °C','4 °C','2 °C','3 °C'],a:1,w:'كثافة الماء أكبر ما تكون عند <b>4 °C</b>، وحجمه عندها أصغر ما يكون.'},
+    {q:'النقطة التي تجمع عندها انعكاسات الأشعة الساقطة على المرآة وموازية للمحور الرئيسي؟',o:['قطب المرآة','البؤرة الأصلية','المحور الرئيسي','مركز التكور'],a:1,w:'الأشعة الموازية للمحور الرئيسي تنعكس مارّة بـ<b>البؤرة الأصلية</b> للمرآة المقعرة.'},
+    {q:'لكي يحدث الانعكاس الكلي الداخلي يجب أن تكون زاوية السقوط؟',o:['أكبر من الزاوية الحرجة','أصغر من الزاوية الحرجة','مساوية للزاوية الحرجة','قائمة'],a:0,w:'يحدث الانعكاس الكلي الداخلي عندما تكون زاوية السقوط <b>أكبر من الزاوية الحرجة</b> والضوء منتقلاً من وسط أكبر كثافة ضوئية إلى وسط أقل.'},
+    {q:'تكوّن المرايا المحدبة دائماً صوراً خيالية و................ ومصغرة؟',o:['معتدلة','مقلوبة','مكبرة','حقيقية'],a:0,w:'صور المرآة المحدبة دائماً خيالية <b>معتدلة</b> مصغرة.'},
+    {q:'أي مما يلي لا يؤثر في تشكيل قوس المطر؟',o:['الانكسار','التشتت','الانعكاس','الحيود'],a:3,w:'يتشكل قوس المطر بالانكسار والانعكاس والتشتت، ولا يؤثر فيه <b>الحيود</b>.'},
+    {q:'ارتفاع المياه في الأنابيب الضيقة من تطبيقات؟',o:['الخاصية الشعرية','التوتر السطحي','مبدأ باسكال','مبدأ أرخميدس'],a:0,w:'ارتفاع الماء في الأنابيب الضيقة تطبيق على <b>الخاصية الشعرية</b>.'},
+    {q:'العلم الذي يدرس الضوء باعتباره شعاعاً ضوئياً، بغض النظر عن كون الضوء جسيماً أو موجة؟',o:['ميكانيكا الكم','البصريات','الفيزياء النسبية','فيزياء الليزر'],a:1,w:'هذا علم <b>البصريات</b> (البصريات الهندسية).'},
+    {q:'من الرسم: أنبوب يضيق تدريجياً، النقطتان ١ و٢ في الجزء الواسع، و٣ و٤ في الجزء الضيق، و٤ عند أضيق جزء. عند أي نقطة تكون سرعة تدفق الماء أكبر؟',
+     svg:'<svg viewBox="0 0 320 90" role="img" aria-label="رسم أنبوب يضيق تدريجياً وعليه النقاط ١ و٢ في الجزء الواسع و٣ و٤ في الجزء الضيق" style="display:block;width:min(100%,340px);height:auto;margin:0 0 12px"><path d="M5 12 H110 C170 12 190 32 315 32" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 78 H110 C170 78 190 58 315 58" fill="none" stroke="currentColor" stroke-width="3"/><g fill="#b3362f"><circle cx="55" cy="45" r="5"/><circle cx="120" cy="45" r="5"/><circle cx="205" cy="45" r="5"/><circle cx="275" cy="45" r="5"/></g><g fill="#b3362f" font-size="17" font-weight="700" text-anchor="middle"><text x="55" y="30">1</text><text x="120" y="30">2</text><text x="205" y="82">3</text><text x="275" y="82">4</text></g></svg>',
+     o:['1','2','3','4'],a:3,w:'من معادلة الاستمرارية: كلما ضاق الأنبوب زادت سرعة التدفق، فالسرعة أكبر عند النقطة <b>4</b> عند أضيق جزء.'},
+    {q:'الوحدة المعيارية للشحنة الكهربائية في النظام SI؟',o:['كولوم','الجول','الواط','إلكترون فولت'],a:0,w:'وحدة الشحنة الكهربائية هي <b>الكولوم</b>.'},
+    {q:'تسمى عملية شحن جسم متعادل عن طريق ملامسته بجسم مشحون؟',o:['الحث','التوصيل','التأريض','التفريغ'],a:1,w:'شحن الجسم المتعادل بملامسته جسماً مشحوناً يسمى الشحن بـ<b>التوصيل</b> (اللمس).'},
+    {q:'قام العالم ................ بقياس شحنة الإلكترون؟',o:['مليكان','فارادي','نيوتن','بيتر فان'],a:0,w:'قاس <b>مليكان</b> شحنة الإلكترون بتجربة قطرة الزيت.'},
+    {q:'المسافة بين قمتين متتاليتين أو قاعين متتاليين؟',o:['السعة','الطول الموجي','فرق الطور','التردد'],a:1,w:'المسافة بين قمتين متتاليتين أو قاعين متتاليين هي <b>الطول الموجي</b> λ.'},
+    {q:'إحدى المواد التالية عازلة؟',o:['البلاستيك','الحديد','النحاس','الألمنيوم'],a:0,w:'<b>البلاستيك</b> مادة عازلة، أما الحديد والنحاس والألمنيوم فموصلات.'},
+    {q:'وحدة قياس الضغط في النظام SI هي ................',o:['ضغط جوي','نيوتن','كيلو جرام','باسكال'],a:3,w:'وحدة الضغط في النظام الدولي هي <b>الباسكال</b> (Pa = N/m²).'},
+    {q:'ضغط المائع يعتمد على؟',o:['كثافة المائع','العمق','تسارع الجاذبية','جميع ما سبق'],a:3,w:'ضغط المائع P = ρgh، فيعتمد على <b>جميع ما سبق</b>: الكثافة والعمق وتسارع الجاذبية.'},
+    {q:'عدد الاهتزازات الكاملة خلال وحدة الزمن؟',o:['الطول الموجي','التردد','الزمن الدوري','سرعة الموجة'],a:1,w:'عدد الاهتزازات الكاملة في الثانية هو <b>التردد</b> f، ووحدته الهرتز.'},
+    {q:'تُقاس الاستضاءة بوحدة؟',o:['المتر','اللوكس','الكاندلا','اللومن'],a:1,w:'وحدة قياس الاستضاءة هي <b>اللوكس</b> (lx).'},
+    {q:'السرعة ............. تُقدَّر بالفرق بين السرعتين المتجهتين لكل من المصدر والمراقب:',o:['النسبية','المتوسطة','اللحظية','الكلية'],a:0,w:'السرعة <b>النسبية</b> بين المصدر والمراقب هي الفرق بين سرعتيهما المتجهتين، وتظهر في تأثير دوبلر.'},
+    {q:'آلة التصوير العاكسة ذات العدسة المفردة تحوي عدسة ...........',o:['مقعرة','محدبة','لونية','لا لونية'],a:3,w:'تحوي عدسة <b>لا لونية</b> لتقليل الزيغ اللوني.'},
+    {q:'المجوهرات المصنوعة بمحزوز .............. تنتج طيفاً ضوئياً.',o:['النفاذ','طبقة الأصل','الحيود','الانعكاس'],a:3,w:'المجوهرات المصنوعة بمحزوز <b>الانعكاس</b> تنتج طيفاً ضوئياً.'},
+    {q:'يعمل التأريض على أن يكون فرق الجهد بين الجسم والأرض؟',o:['صفراً','منخفضاً','عالياً','متغيراً'],a:0,w:'بالتأريض يصبح فرق الجهد بين الجسم والأرض <b>صفراً</b>.'},
+    {q:'المجال الكهربائي المنتظم هو مجال ............ الشدة ............ الاتجاه:',o:['ثابت – ثابت','متغير – متغير','ثابت – متغير','متغير – ثابت'],a:0,w:'المجال الكهربائي المنتظم <b>ثابت الشدة ثابت الاتجاه</b> عند جميع نقاطه.'},
+    {q:'وحدة قياس شدة التيار الكهربائي في النظام SI هي ................',o:['الأمبير','الفولت','الأوم','الواط'],a:0,w:'وحدة قياس شدة التيار الكهربائي هي <b>الأمبير</b> (A).'},
+    {q:'إذا زاد تردد موجة وبقيت سرعتها ثابتة، فإن طولها الموجي:',o:['يقل','يزداد','يبقى ثابتاً','ينعدم'],a:0,w:'من العلاقة v = λf: عند ثبوت السرعة يتناسب الطول الموجي عكسياً مع التردد، في<b>قل</b> الطول الموجي بزيادة التردد.'},
+    {q:'أي ألوان الطيف المرئي أكبر طولاً موجياً؟',o:['الأحمر','الأخضر','الأزرق','البنفسجي'],a:0,w:'<b>الأحمر</b> أكبر ألوان الطيف المرئي طولاً موجياً، والبنفسجي أصغرها.'},
+    {q:'عند ثبوت درجة الحرارة، يتناسب ضغط الغاز المحصور مع حجمه تناسباً:',o:['عكسياً','طردياً','لا يتأثر به','تربيعياً'],a:0,w:'هذا قانون بويل: عند ثبوت درجة الحرارة يتناسب ضغط الغاز <b>عكسياً</b> مع حجمه.'},
+    {q:'سقط شعاع ضوئي على مرآة مستوية بزاوية سقوط 30°، فتكون زاوية انعكاسه:',o:['15°','30°','60°','90°'],a:1,w:'قانون الانعكاس: زاوية الانعكاس تساوي زاوية السقوط، فتكون <b>30°</b>.'},
+    {q:'الضغط هو القوة المؤثرة في سطح مقسومة على .................... ذلك السطح.',o:['مساحة','محيط','مسافة','حجم'],a:0,w:'الضغط P = F/A، أي القوة المؤثرة مقسومة على <b>مساحة</b> السطح.'},
+    {q:'عند اقتراب مصدر الصوت من كاشف ثابت، فإن التردد الذي يستقبله الكاشف:',o:['ينعدم','يقل','يزداد','لا يتغير'],a:2,w:'هذا تأثير دوبلر: عند اقتراب مصدر الصوت من الكاشف الثابت <b>يزداد</b> التردد المستقبَل.'},
+    {q:'تزداد سرعة الصوت بمقدار .................... لكل زيادة في درجة الحرارة مقدارها 1 °C.',o:['1.6 m/s','0.1 m/s','2 m/s','0.6 m/s'],a:3,w:'تزداد سرعة الصوت في الهواء بمقدار <b>0.6 m/s</b> لكل زيادة في درجة الحرارة مقدارها 1 °C.'},
+    {q:'وُضع جسم أمام مرآة محدبة، فتتكون له صورة:',o:['حقيقية مكبرة','حقيقية مصغرة','خيالية مكبرة','خيالية مصغرة'],a:3,w:'صورة المرآة المحدبة دائماً <b>خيالية مصغرة</b> معتدلة، مهما كان موضع الجسم أمامها.'}
+  ];
+  var MAP=[
+    {q:'المصطلح الذي رمزه A في خريطة مفاهيم الموجات:',inputs:[{ph:'اكتب المصطلح'}],
+     test:function(v){return has(v[0],['سعه']);},
+     w:'الرمز A يدل على <b>السعة</b>.'},
+    {q:'المصطلح الذي رمزه f في خريطة مفاهيم الموجات:',inputs:[{ph:'اكتب المصطلح'}],
+     test:function(v){return has(v[0],['تردد']);},
+     w:'الرمز f يدل على <b>التردد</b>.'},
+    {q:'رمز السرعة في خريطة مفاهيم الموجات:',inputs:[{ph:'اكتب الرمز'}],
+     test:function(v){return v[0]==='v'||has(v[0],['سرعه']);},
+     w:'رمز السرعة هو <b>V</b>.'},
+    {q:'رمز الزمن الدوري في خريطة مفاهيم الموجات:',inputs:[{ph:'اكتب الرمز'}],
+     test:function(v){return v[0]==='t'||has(v[0],['زمن']);},
+     w:'رمز الزمن الدوري هو <b>T</b>.'},
+    {q:'رمز الطول الموجي في خريطة مفاهيم الموجات:',inputs:[{ph:'اكتب الرمز'}],
+     test:function(v,raw){return raw[0].indexOf('λ')>-1||has(v[0],['لامدا','طول']);},
+     w:'رمز الطول الموجي هو <b>λ</b> (لامدا).'},
+    {q:'العلاقة التي تربط سرعة الموجة بترددها وطولها الموجي:',inputs:[{ph:'اكتب العلاقة'}],
+     test:function(v,raw){var t=(raw[0]||'').toLowerCase().replace(/\s+/g,'');return (t.indexOf('v')>-1&&t.indexOf('f')>-1&&(t.indexOf('λ')>-1||t.indexOf('l')>-1))||(has(v[0],['سرعه'])&&has(v[0],['تردد']));},
+     w:'العلاقة هي: <b>v = λf</b>، أي السرعة تساوي الطول الموجي مضروباً في التردد.'},
+    {q:'وحدة قياس التردد في خريطة مفاهيم الموجات:',inputs:[{ph:'اكتب الوحدة'}],
+     test:function(v,raw){return has(v[0],['هرتز'])||raw[0].toLowerCase().indexOf('hz')>-1;},
+     w:'وحدة قياس التردد هي <b>الهرتز</b> (Hz).'},
+    {q:'الزمن الدوري هو مقلوب ....................',inputs:[{ph:'اكتب المصطلح'}],
+     test:function(v){return has(v[0],['تردد']);},
+     w:'الزمن الدوري T هو مقلوب <b>التردد</b> f: أي T = 1/f.'},
+    {q:'إذا زادت سعة الموجة زادت .................... التي تحملها.',inputs:[{ph:'اكتب الكلمة المناسبة'}],
+     test:function(v){return has(v[0],['طاقه','شده','الطاقه','الشده']);},
+     w:'كلما زادت سعة الموجة زادت <b>الطاقة</b> التي تحملها وشدتها.'},
+    {q:'في العلاقة λ = xd/L: لزيادة x عن طريق الطول الموجي λ يجب .................... λ.',inputs:[{ph:'اكتب: زيادة أم تقليل؟'}],
+     test:function(v){return has(v[0],['زياده','ازياد']);},
+     w:'من العلاقة x = λL/d تتناسب x طردياً مع λ، فلزيادة x يجب <b>زيادة</b> الطول الموجي λ.'},
+    {q:'في العلاقة λ = xd/L: لزيادة x عن طريق بعد الشاشة L يجب .................... L.',inputs:[{ph:'اكتب: زيادة أم تقليل؟'}],
+     test:function(v){return has(v[0],['زياده','ازياد']);},
+     w:'من العلاقة x = λL/d تتناسب x طردياً مع L، فلزيادة x يجب <b>زيادة</b> بعد الشاشة L.'},
+    {q:'في العلاقة λ = xd/L: لزيادة x عن طريق المسافة بين الشقين d يجب .................... d.',inputs:[{ph:'اكتب: زيادة أم تقليل؟'}],
+     test:function(v){return has(v[0],['تقليل','انقاص','نقص','خفض','تقليص']);},
+     w:'من العلاقة x = λL/d تتناسب x عكسياً مع d، فلزيادة x يجب <b>تقليل</b> المسافة بين الشقين d.'},
+    {q:'في العلاقة λ = xd/L: لتقليل x عن طريق الطول الموجي λ يجب .................... λ.',inputs:[{ph:'اكتب: زيادة أم تقليل؟'}],
+     test:function(v){return has(v[0],['تقليل','انقاص','نقص','خفض','تقليص']);},
+     w:'من العلاقة x = λL/d تتناسب x طردياً مع λ، فلتقليل x يجب <b>تقليل</b> الطول الموجي λ.'},
+    {q:'في العلاقة λ = xd/L: لتقليل x عن طريق بعد الشاشة L يجب .................... L.',inputs:[{ph:'اكتب: زيادة أم تقليل؟'}],
+     test:function(v){return has(v[0],['تقليل','انقاص','نقص','خفض','تقليص']);},
+     w:'من العلاقة x = λL/d تتناسب x طردياً مع L، فلتقليل x يجب <b>تقليل</b> بعد الشاشة L.'},
+    {q:'في العلاقة λ = xd/L: لتقليل x عن طريق المسافة بين الشقين d يجب .................... d.',inputs:[{ph:'اكتب: زيادة أم تقليل؟'}],
+     test:function(v){return has(v[0],['زياده','ازياد']);},
+     w:'من العلاقة x = λL/d تتناسب x عكسياً مع d، فلتقليل x يجب <b>زيادة</b> المسافة بين الشقين d.'}
+  ];
+  var TOTAL=TERMS.length+PROBLEMS.length+TF.length+MATCH.length+MCQ.length+MAP.length;
+  var answered=0, correct=0, matchDone=false;
+  var scoreEl=document.getElementById('physScore');
+  var progEl=document.getElementById('physProgress');
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+  function update(){
+    scoreEl.textContent='أجبت عن '+ar(answered)+' من '+ar(TOTAL)+' — الصحيح: '+ar(correct);
+    progEl.style.width=(TOTAL?Math.round(answered/TOTAL*100):0)+'%';
+    if(answered>=TOTAL){
+      var pct=Math.round(correct/TOTAL*100);
+      document.getElementById('physFinalScore').textContent='درجتك في فيزياء ثالث ثانوي: '+ar(correct)+' من '+ar(TOTAL)+' ('+ar(pct)+'٪)';
+      document.getElementById('physFinalMsg').textContent=
+        pct>=90?'ممتاز! أتقنت أوراق عمل فيزياء ثالث ثانوي، بارك الله فيك.':
+        pct>=75?'جيد جداً، راجع الشرح في الأسئلة التي أخطأت فيها وستصل إلى الإتقان.':
+        pct>=50?'بداية طيبة، راجع الدروس ثم أعد حل أوراق العمل مرة أخرى.':
+        'لا بأس، راجع الشرح أسفل كل سؤال ثم أعد حل أوراق العمل، وستتحسن درجتك بإذن الله.';
+      document.getElementById('physFinal').classList.add('show');
+    }
+  }
+  function verdictHtml(ok){
+    return (ok?CHECK:CROSS)+'<span>'+(ok?'إجابة صحيحة، أحسنت':'إجابة خاطئة')+'</span>';
+  }
+  function renderChoice(container, items, isTf){
+    items.forEach(function(item, idx){
+      var box=document.createElement('div'); box.className='fq-item';
+      var num=document.createElement('span'); num.className='fq-num';
+      num.textContent='السؤال '+ar(idx+1); box.appendChild(num);
+      var q=document.createElement('p'); q.className='question';
+      q.innerHTML=isTf?item.s:item.q; box.appendChild(q);
+      if(item.svg){ var fig=document.createElement('div'); fig.innerHTML=item.svg; box.appendChild(fig); }
+      var opts=document.createElement('div');
+      opts.className='options kaf-options '+(isTf?'tf':'four');
+      var labels=isTf?['صح','خطأ']:item.o;
+      var rightIdx=isTf?(item.a?0:1):item.a;
+      var fb=document.createElement('div'); fb.className='feedback'; fb.setAttribute('aria-live','polite');
+      labels.forEach(function(label, oi){
+        var btn=document.createElement('button'); btn.type='button'; btn.className='opt';
+        var letter=document.createElement('span'); letter.className='letter';
+        letter.textContent=isTf?(oi===0?'✓':'✕'):LETTERS[oi];
+        var text=document.createElement('span'); text.textContent=label;
+        var mark=document.createElement('span'); mark.className='mark';
+        mark.innerHTML=oi===rightIdx?CHECK:CROSS;
+        btn.appendChild(letter); btn.appendChild(text); btn.appendChild(mark);
+        btn.addEventListener('click', function(){
+          var ok=oi===rightIdx;
+          Array.prototype.forEach.call(opts.children, function(b, bi){
+            b.disabled=true;
+            if(bi===rightIdx) b.classList.add('correct');
+            else if(bi===oi) b.classList.add('wrong');
+            else b.classList.add('dim');
+          });
+          fb.className='feedback show '+(ok?'good':'bad');
+          fb.innerHTML='<div class="verdict">'+verdictHtml(ok)+'</div><p class="explain"></p>';
+          fb.querySelector('.explain').innerHTML=item.w;
+          answered++; if(ok) correct++; update();
+        });
+        opts.appendChild(btn);
+      });
+      box.appendChild(opts); box.appendChild(fb);
+      container.appendChild(box);
+    });
+  }
+  function renderWritten(container, items){
+    items.forEach(function(item, idx){
+      var box=document.createElement('div'); box.className='fq-item';
+      var num=document.createElement('span'); num.className='fq-num';
+      num.textContent='السؤال '+ar(idx+1); box.appendChild(num);
+      var q=document.createElement('p'); q.className='question';
+      q.innerHTML=item.q; box.appendChild(q);
+      var fields=[];
+      (item.inputs||[{ph:'اكتب إجابتك'}]).forEach(function(spec){
+        if(spec.label){
+          var lab=document.createElement('label'); lab.className='kaf-label';
+          lab.textContent=spec.label; box.appendChild(lab);
+        }
+        var inp=document.createElement('input');
+        inp.className='kaf-input'; inp.type='text'; inp.autocomplete='off';
+        inp.placeholder=spec.ph||'اكتب إجابتك';
+        box.appendChild(inp); fields.push(inp);
+      });
+      var btn=document.createElement('button');
+      btn.type='button'; btn.className='kaf-check'; btn.textContent='صحّح إجابتي';
+      var fb=document.createElement('div'); fb.className='feedback'; fb.setAttribute('aria-live','polite');
+      btn.addEventListener('click', function(){
+        if(btn.disabled) return;
+        var raw=fields.map(function(f){return f.value;});
+        var vals=raw.map(norm);
+        var ok=false;
+        try{ ok=!!item.test(vals, raw); }catch(e){ ok=false; }
+        fields.forEach(function(f){ f.disabled=true; });
+        btn.disabled=true;
+        fb.className='feedback show '+(ok?'good':'bad');
+        fb.innerHTML='<div class="verdict">'+verdictHtml(ok)+'</div><p class="explain"></p>';
+        fb.querySelector('.explain').innerHTML=item.w;
+        answered++; if(ok) correct++; update();
+      });
+      box.appendChild(btn); box.appendChild(fb);
+      container.appendChild(box);
+    });
+  }
+  function renderSelects(container, items, optsList, placeholder, collect){
+    items.forEach(function(item, idx){
+      var box=document.createElement('div'); box.className='fq-item';
+      var num=document.createElement('span'); num.className='fq-num';
+      num.textContent='البند '+ar(idx+1); box.appendChild(num);
+      var q=document.createElement('p'); q.className='question';
+      q.textContent=item.q; box.appendChild(q);
+      var sel=document.createElement('select');
+      sel.className='kaf-select';
+      sel.setAttribute('aria-label','اختر الإجابة: '+item.q);
+      var ph=document.createElement('option');
+      ph.value=''; ph.textContent=placeholder;
+      sel.appendChild(ph);
+      optsList.forEach(function(opt){
+        var o=document.createElement('option');
+        o.value=opt; o.textContent=opt; sel.appendChild(o);
+      });
+      box.appendChild(sel);
+      collect.push({sel:sel, item:item});
+      container.appendChild(box);
+    });
+  }
+  var termSels=[], matchSels=[];
+  function shuffleArr(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function tagBox(box, label, n){
+    var num=box.querySelector('.fq-num');
+    if(!num) return;
+    num.textContent='السؤال '+ar(n);
+    var tag=box.querySelector('.fq-type');
+    if(!tag){ tag=document.createElement('span'); tag.className='fq-type'; num.parentNode.insertBefore(tag, num.nextSibling); }
+    tag.textContent=label;
+  }
+  function addSelectCheck(entry, hint){
+    var box=entry.sel.parentNode;
+    var btn=document.createElement('button');
+    btn.type='button'; btn.className='kaf-check'; btn.textContent='صحّح إجابتي';
+    var fb=document.createElement('div'); fb.className='feedback'; fb.setAttribute('aria-live','polite');
+    box.appendChild(btn); box.appendChild(fb);
+    btn.addEventListener('click', function(){
+      if(btn.disabled) return;
+      if(!entry.sel.value){
+        fb.className='feedback show bad';
+        fb.innerHTML='<div class="verdict">'+verdictHtml(false)+'</div><p class="explain">'+hint+'</p>';
+        return;
+      }
+      var ok=entry.sel.value===entry.item.a;
+      entry.sel.disabled=true; btn.disabled=true;
+      fb.className='feedback show '+(ok?'good':'bad');
+      fb.innerHTML='<div class="verdict">'+verdictHtml(ok)+'</div><p class="explain"></p>';
+      fb.querySelector('.explain').innerHTML=entry.item.w;
+      answered++; if(ok) correct++; update();
+    });
+  }
+  function mixAll(){
+    var groups=[
+      ['physTerms','اكتب المصطلح العلمي المناسب'],
+      ['physProblems','مسائل وتعليل'],
+      ['physTf','صح أم خطأ؟'],
+      ['physMatch','صل من القائمة (أ) بما يناسبه من القائمة (ب)'],
+      ['physMcq','اختر الإجابة الصحيحة'],
+      ['physMap','أكمل خريطة المفاهيم — الموجات والحيود']
+    ];
+    var entries=[];
+    groups.forEach(function(g){
+      var c=document.getElementById(g[0]);
+      Array.prototype.forEach.call(c.querySelectorAll('.fq-item'), function(box){ entries.push({box:box,label:g[1]}); });
+    });
+    shuffleArr(entries);
+    var all=document.getElementById('physAll');
+    all.innerHTML='';
+    entries.forEach(function(e,i){ tagBox(e.box,e.label,i+1); all.appendChild(e.box); });
+    termSels.forEach(function(entry){ addSelectCheck(entry,'اختر المصطلح العلمي المناسب أولاً.'); });
+    matchSels.forEach(function(entry){ addSelectCheck(entry,'اختر ما يناسب البند من القائمة (ب) أولاً.'); });
+  }
+  function renderAll(){
+    ['physTerms','physProblems','physTf','physMatch','physMcq','physMap'].forEach(function(id){
+      document.getElementById(id).innerHTML='';
+    });
+    termSels=[]; matchSels=[]; matchDone=false;
+    renderSelects(document.getElementById('physTerms'), TERMS, TERM_OPTS, 'اختر المصطلح العلمي المناسب', termSels);
+    var termBtn=document.createElement('button');
+    termBtn.type='button'; termBtn.className='kaf-check kaf-match-check'; termBtn.textContent='صحّح المصطلحات';
+    var termFb=document.createElement('div'); termFb.className='feedback'; termFb.setAttribute('aria-live','polite');
+    termBtn.addEventListener('click', function(){
+      if(termBtn.disabled) return;
+      termBtn.disabled=true;
+      var got=0, lines=[];
+      termSels.forEach(function(entry, i){
+        entry.sel.disabled=true;
+        var ok=entry.sel.value===entry.item.a;
+        if(ok) got++;
+        lines.push((ok?'✓ ':'✕ ')+'البند '+ar(i+1)+': '+entry.item.w);
+        answered++; if(ok) correct++;
+      });
+      var allOk=got===TERMS.length;
+      termFb.className='feedback show '+(allOk?'good':'bad');
+      termFb.innerHTML='<div class="verdict">'+(allOk?CHECK:CROSS)+'<span>أصبت '+ar(got)+' من '+ar(TERMS.length)+' في المصطلحات</span></div><p class="explain"></p>';
+      termFb.querySelector('.explain').innerHTML=lines.join('<br>');
+      update();
+    });
+    document.getElementById('physTerms').appendChild(termBtn);
+    document.getElementById('physTerms').appendChild(termFb);
+    renderWritten(document.getElementById('physProblems'), PROBLEMS);
+    renderChoice(document.getElementById('physTf'), TF, true);
+    renderSelects(document.getElementById('physMatch'), MATCH, MATCH_OPTS, 'اختر ما يناسبه من القائمة (ب)', matchSels);
+    renderChoice(document.getElementById('physMcq'), MCQ, false);
+    renderWritten(document.getElementById('physMap'), MAP);
+    var mBtn=document.getElementById('physMatchCheck');
+    mBtn.disabled=false;
+    var mFb=document.getElementById('physMatchFb');
+    mFb.className='feedback';
+    mFb.querySelector('.verdict').innerHTML='';
+    mFb.querySelector('.explain').innerHTML='';
+    mixAll();
+  }
+  document.getElementById('physMatchCheck').addEventListener('click', function(){
+    if(matchDone) return;
+    matchDone=true;
+    this.disabled=true;
+    var got=0, lines=[];
+    matchSels.forEach(function(entry, i){
+      entry.sel.disabled=true;
+      var ok=entry.sel.value===entry.item.a;
+      if(ok) got++;
+      lines.push((ok?'✓ ':'✕ ')+'البند '+ar(i+1)+': '+entry.item.w);
+      answered++; if(ok) correct++;
+    });
+    var allOk=got===MATCH.length;
+    var fb=document.getElementById('physMatchFb');
+    fb.className='feedback show '+(allOk?'good':'bad');
+    fb.querySelector('.verdict').innerHTML=(allOk?CHECK:CROSS)+'<span>أصبت '+ar(got)+' من '+ar(MATCH.length)+' في التوصيل</span>';
+    fb.querySelector('.explain').innerHTML=lines.join('<br>');
+    update();
+  });
+  document.getElementById('physReset').addEventListener('click', function(){
+    answered=0; correct=0;
+    renderAll();
+    document.getElementById('physFinal').classList.remove('show');
+    update();
+    document.getElementById('physics3').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  renderAll();
+  update();
+})();
+</script>
+<script>
 /* أوراق العمل: سؤال واحد فقط في كل مرة — التالي لا يظهر إلا بعد إجابة الحالي
    ومشاهدة تصحيحه، والسابق يختفي تماماً ولا رجوع إليه أثناء الحل. */
 (function(){
   var CONFIG=[
     {all:'kaf1All', reset:'kaf1Reset', final:'kaf1Final'},
+    {all:'kaf2All', reset:'kafReset',  final:'kafFinal'},
+    {all:'physAll', reset:'physReset', final:'physFinal'}
   ];
   function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
   function isAnswered(item){
@@ -5193,7 +5986,7 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
       <p>من اختيار القسم لحد التصحيح والشرح، كل خطوة واضحة.</p>
     </div>
     <ol class="steps-grid">
-      <li class="step-card"><span class="step-no" aria-hidden="true">١</span><h3>اختر القسم</h3><p>اللفظي أولاً، ثم ملفات ديسمبر، فالكمي، ثم الحصص المباشرة، وأخيراً منهج المدرسة من بطاقات الأقسام.</p></li>
+      <li class="step-card"><span class="step-no" aria-hidden="true">١</span><h3>اختر القسم</h3><p>اللفظي أولاً، ثم الكمي، فالحصص المباشرة، ثم منهج المدرسة من بطاقات الأقسام.</p></li>
       <li class="step-card"><span class="step-no" aria-hidden="true">٢</span><h3>حلّ الأسئلة</h3><p>اختر مجموعة وحلّها سؤالاً سؤالاً، وكل سؤال بأربع اختيارات.</p></li>
       <li class="step-card"><span class="step-no" aria-hidden="true">٣</span><h3>شوف التصحيح والشرح</h3><p>تصحيح فوري وشرح لكل إجابة، ودرجتك ومراجعة أخطائك في آخر المجموعة.</p></li>
     </ol>
@@ -5350,7 +6143,7 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
       <details class="faq-item"><summary>هل دخول الطالب يحتاج حساباً؟</summary><p>لا، دخول الطالب مجاني وبدون حساب: اضغط «ابدأ كطالب» في بداية الصفحة وتفتح لك الأقسام والأسئلة مباشرة.</p></details>
       <details class="faq-item"><summary>كيف أدخل الحصة المباشرة؟</summary><p>المعلم يبدأ الحصة الأول ويبعت رمزها للطلاب، والطالب يفتح قسم «الحصص المباشرة» ويدخل بنفس الرمز.</p></details>
       <details class="faq-item"><summary>هل التصحيح فوري؟</summary><p>نعم، كل إجابة لها تصحيح فوري وشرح، وفي آخر المجموعة درجتك ومراجعة لأسئلة أخطائك.</p></details>
-      <details class="faq-item"><summary>أين أجد أوراق العمل والكفايات؟</summary><p>معاً تحت «منهج المدرسة» في أقسام المنصة: كفايات أول ثانوي — والضغط عليها يظهر ورقتها فقط، وأسئلتها مخلوطة وتظهر سؤالاً واحداً في المرة.</p></details>
+      <details class="faq-item"><summary>أين أجد أوراق العمل والكفايات؟</summary><p>معاً تحت «منهج المدرسة» في أقسام المنصة: ثلاث بطاقات — كفايات أول ثانوي، كفايات ثاني ثانوي، فيزياء ثالث ثانوي — والضغط على أي بطاقة يظهر ورقتها فقط، وأسئلتها مخلوطة وتظهر سؤالاً واحداً في المرة.</p></details>
       <details class="faq-item"><summary>كيف أتواصل مع المنصة؟</summary><p>من قسم التواصل تحت مباشرة: اتصال أو واتساب على أيٍّ من الرقمين، أو اضغط «إرسال رسالة» واكتب رسالتك.</p></details>
     </div>
   </section>
@@ -9451,8 +10244,8 @@ startGroup("analogy", 0);
   /* تنظيم الواجهة: الشاشة الرئيسية أولاً، وقائمة اليمين فيها الرئيسية واللفظي والكمي فقط.
      باقي الأقسام تُفتح من بطاقات الشاشة الرئيسية، ويظهر قسم واحد في كل مرة. */
   var TARGET_VIEW={
-    platformMap:'home', decemberHome:'home', portals:'home', startSteps:'home', faq:'home', contact:'home', top:'home',
-    kafayat:'worksheets', kafayat1:'worksheets',
+    platformMap:'home', portals:'home', startSteps:'home', faq:'home', contact:'home', top:'home',
+    kafayat:'worksheets', kafayat1:'worksheets', kafayat2:'worksheets', physics3:'worksheets',
     kafayatSubject:'worksheets',
     sections:'verbal', frequent:'verbal', picker:'verbal', quizCard:'verbal', resultCard:'verbal',
     kami:'kami', kamiCard:'kami', live:'live'
@@ -9465,7 +10258,7 @@ startGroup("analogy", 0);
   }
   /* أوراق العمل: لا تُفتح إلا الورقة المطلوبة وحدها، وباقي الأوراق مخفية تماماً.
      data-sheet="none" يعني شاشة بطاقات الاختيار من غير أي ورقة مفتوحة. */
-  var SHEETS={kafayat1:true};
+  var SHEETS={kafayat1:true, kafayat2:true, physics3:true};
   function setSheet(id){
     document.body.setAttribute('data-sheet', SHEETS[id] ? id : 'none');
   }
@@ -9480,12 +10273,12 @@ startGroup("analogy", 0);
     syncNav(view);
   }
   function reduced(){ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
-  Array.prototype.forEach.call(document.querySelectorAll('.side-btn[data-view-target]'), function(btn){
+  Array.prototype.forEach.call(document.querySelectorAll('.side-btn'), function(btn){
     btn.addEventListener('click', function(){
       var view=btn.getAttribute('data-view-target');
       setSheet('none');
       setView(view);
-      var targetId=view==='verbal'?'sections':(view==='kami'?'kami':(view==='live'?'live':(view==='worksheets'?'kafayat':null)));
+      var targetId=view==='verbal'?'sections':(view==='kami'?'kami':null);
       var t=targetId&&document.getElementById(targetId);
       if(t) t.scrollIntoView({behavior:reduced()?'auto':'smooth', block:'start'});
       else window.scrollTo({top:0, behavior:reduced()?'auto':'smooth'});
@@ -9550,7 +10343,18 @@ startGroup("analogy", 0);
     }
   }
   window.addEventListener('hashchange', function(){ fromHash(true); });
-  fromHash(false);
+  /* الدخول على رابط المنصة يفتح الشاشة الرئيسية دائماً: نتجاهل قسماً محفوظاً
+     في العنوان (#kafayat1 مثلاً) أو حالة تبويب مستعادة، ما عدا #admin. */
+  function forceHomeOnEntry(){
+    if((window.location.hash||'')==='#admin') return;
+    try{ if('scrollRestoration' in window.history) window.history.scrollRestoration='manual'; }catch(err){}
+    try{ window.history.replaceState(null,'',window.location.pathname+window.location.search); }catch(err){}
+    setSheet('none');
+    setView('home');
+    window.scrollTo(0,0);
+  }
+  forceHomeOnEntry();
+  window.addEventListener('pageshow', function(e){ if(e.persisted) forceHomeOnEntry(); });
   syncNav(document.body.getAttribute('data-view')||'home');
 })();
 </script>
