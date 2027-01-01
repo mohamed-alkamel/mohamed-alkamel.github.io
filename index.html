@@ -2025,6 +2025,10 @@
   /* آخر الصفحة: خطوات التثبيت، الأسئلة الشائعة، التواصل واتساب */
   .install-strip{margin-top:var(--gap)}
   .start-steps{margin-top:var(--gap)}
+.december-top{display:inline-flex;align-items:center;gap:7px;flex:none;background:#331f12;color:#fff6e3;font-weight:800;font-size:1rem;padding:9px 18px;border-radius:12px;border:2px solid #eedaa8;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer;font-family:inherit}
+.december-top svg{width:17px;height:17px;flex:none}
+.december-top:hover{filter:brightness(1.35)}
+.december-top:focus-visible{outline:3px solid #fff;outline-offset:2px}
 </style>
 <meta name="google-site-verification" content="Va1ZN0cExURpll9dI8NO24iw0yBzrUIauNcceZmg_0Y" />
 </head>
@@ -2043,10 +2047,10 @@
     </a>
     <nav class="top-divisions" aria-label="أقسام المنصة الرئيسية">
     <button type="button" class="verbal-top" data-enter-target="sections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>القسم اللفظي</button>
+    <button type="button" class="december-top" data-enter-target="decemberHome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18M8 14h5M8 17h8"/></svg>ملفات ديسمبر</button>
     <button type="button" class="kami-top" data-enter-target="kami"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg>القسم الكمي</button>
     <button type="button" class="live-top" data-enter-target="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>الحصص المباشرة</button>
     <button type="button" class="worksheets-top" data-enter-target="kafayat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>منهج المدرسة</button>
-    <button type="button" class="kafayat-top" data-enter-target="kafayat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M8 7h8M8 11h5"/></svg>مادة الكفايات</button>
     </nav>
     <a class="teacher-login" href="#admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>دخول المعلم</a>
   </div>
@@ -2054,10 +2058,13 @@
 
 <aside class="side-nav" aria-label="التنقل الرئيسي في المنصة">
   <div class="side-brand"><span class="side-mark" aria-hidden="true">ك</span><b>الكامل</b></div>
-  <nav class="side-menu" aria-label="الشاشة الرئيسية والقسم اللفظي والقسم الكمي">
+  <nav class="side-menu" aria-label="التنقل بين أقسام المنصة">
     <button type="button" class="side-btn" data-view-target="home" title="الشاشة الرئيسية" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span class="side-btn-text"><b>الشاشة الرئيسية</b><span>الترحيب وبطاقات الأقسام</span></span></button>
     <button type="button" class="side-btn" data-view-target="verbal" title="القسم اللفظي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span class="side-btn-text"><b>القسم اللفظي</b><span>التناظر والأكثر تكراراً</span></span></button>
+    <button type="button" class="side-btn" data-enter-target="decemberHome" title="ملفات ديسمبر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18M8 14h5M8 17h8"/></svg><span class="side-btn-text"><b>ملفات ديسمبر</b><span>الجزء الأول والثاني</span></span></button>
     <button type="button" class="side-btn" data-view-target="kami" title="القسم الكمي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg><span class="side-btn-text"><b>القسم الكمي</b><span>٥٣٤ + ٦٠ سؤالاً</span></span></button>
+    <button type="button" class="side-btn" data-view-target="live" title="الحصص المباشرة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span class="side-btn-text"><b>الحصص المباشرة</b><span>الدخول برمز الحصة</span></span></button>
+    <button type="button" class="side-btn" data-view-target="worksheets" title="منهج المدرسة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg><span class="side-btn-text"><b>منهج المدرسة</b><span>الكفايات والفيزياء</span></span></button>
   </nav>
 </aside>
 
@@ -2154,12 +2161,20 @@
     <div class="platform-grid">
       <article class="platform-card">
         <span class="platform-no">١</span>
-        <h3>القسم اللفظي</h3>
-        <p>التناظر اللفظي ١١٤ سؤالاً في ٦ مجموعات، ثم الأقسام الأكثر تكراراً مرتبة برقم القسم، وباقي الأقسام تحت «عرض كل الأقسام». وتجد «ملفات ديسمبر» التفاعلية هنا في الرئيسية تحت هذه البطاقة مباشرة.</p>
-        <span class="platform-meta">٢٤٧٣ سؤالاً لفظياً</span>
+        <h3>التناظر اللفظي</h3>
+        <p>١١٤ سؤالاً في ٦ مجموعات: اختر مجموعة وحلّها سؤالاً سؤالاً بتصحيح فوري وشرح لكل إجابة.</p>
+        <span class="platform-meta">١١٤ سؤالاً</span>
         <div class="platform-actions">
-          <button type="button" data-enter-target="sections">التناظر اللفظي</button>
-          <button type="button" class="secondary" data-enter-target="frequent">الأكثر تكراراً</button>
+          <button type="button" data-enter-target="sections">ابدأ التناظر اللفظي</button>
+        </div>
+      </article>
+      <article class="platform-card">
+        <span class="platform-no">٢</span>
+        <h3>الأكثر تكراراً</h3>
+        <p>الأقسام الأكثر تكراراً مرتبة برقم القسم، وباقي الأقسام تحت «عرض كل الأقسام».</p>
+        <span class="platform-meta">تدريب لفظي بتصحيح فوري</span>
+        <div class="platform-actions">
+          <button type="button" data-enter-target="frequent">ابدأ الأكثر تكراراً</button>
         </div>
       </article>
   <section class="december-home" id="decemberHome" aria-label="ملفات ديسمبر">
@@ -2272,7 +2287,7 @@
 })();
 </script>
       <article class="platform-card quant">
-        <span class="platform-no">٢</span>
+        <span class="platform-no">٣</span>
         <h3>القسم الكمي</h3>
         <p>بنك تدريبي بديل في ١١ مجموعة على أفكار المادة العلمية، ويمكنك أيضاً التدرب حسب المهارة: مقارنة، حساب وجبر، هندسة، إحصاء واحتمالات وأنماط.</p>
         <span class="platform-meta">٥٣٤ سؤالاً + ٦٠ سؤالاً مختاراً</span>
@@ -2282,7 +2297,7 @@
         </div>
       </article>
       <article class="platform-card live">
-        <span class="platform-no">٣</span>
+        <span class="platform-no">٤</span>
         <h3>الحصص المباشرة</h3>
         <p>حصص مباشرة مع الأستاذ محمد كامل: المعلم يبدأ الحصة الأول ويبعت رمزها للطلاب، والطالب يدخل بنفس الرمز.</p>
         <span class="platform-meta">البدء من عند المعلم فقط</span>
@@ -2291,7 +2306,7 @@
         </div>
       </article>
       <article class="platform-card school">
-        <span class="platform-no">٤</span>
+        <span class="platform-no">٥</span>
         <h3>منهج المدرسة</h3>
         <p>أوراق العمل ومادة الكفايات معاً في مكان واحد: كفايات أول ثانوي، وكفايات ثاني ثانوي، وفيزياء ثالث ثانوي، بتصحيح وشرح ودرجة نهائية.</p>
         <span class="platform-meta">٦٥ سؤالاً لأول + ٤٩ سؤالاً لثاني + ١٠٦ أسئلة فيزياء لثالث</span>
@@ -2326,7 +2341,7 @@
   });
   window.addEventListener('load',function(){
     var h=(window.location.hash||'').replace('#','');
-    if(h==='platformMap'||h==='sections'||h==='frequent'||h==='picker'||h==='quizCard'||h==='kafayat'||h==='kafayatSubject'||h==='kafayat1'||h==='kafayat2'||h==='physics3'||h==='kami'||h==='kamiCard'||h==='live'||h==='contact') enter(h);
+    if(h==='platformMap'||h==='sections'||h==='frequent'||h==='picker'||h==='quizCard'||h==='kafayat'||h==='kafayatSubject'||h==='kafayat1'||h==='kafayat2'||h==='physics3'||h==='kami'||h==='kamiCard'||h==='live'||h==='decemberHome'||h==='contact') enter(h);
   });
 })();
 </script>
@@ -5986,7 +6001,7 @@ for(var kamiIndex=0;kamiIndex<534;kamiIndex++){
       <p>من اختيار القسم لحد التصحيح والشرح، كل خطوة واضحة.</p>
     </div>
     <ol class="steps-grid">
-      <li class="step-card"><span class="step-no" aria-hidden="true">١</span><h3>اختر القسم</h3><p>اللفظي أولاً، ثم الكمي، فالحصص المباشرة، ثم منهج المدرسة من بطاقات الأقسام.</p></li>
+      <li class="step-card"><span class="step-no" aria-hidden="true">١</span><h3>اختر القسم</h3><p>اللفظي أولاً، ثم ملفات ديسمبر، فالكمي، ثم الحصص المباشرة، وأخيراً منهج المدرسة من بطاقات الأقسام.</p></li>
       <li class="step-card"><span class="step-no" aria-hidden="true">٢</span><h3>حلّ الأسئلة</h3><p>اختر مجموعة وحلّها سؤالاً سؤالاً، وكل سؤال بأربع اختيارات.</p></li>
       <li class="step-card"><span class="step-no" aria-hidden="true">٣</span><h3>شوف التصحيح والشرح</h3><p>تصحيح فوري وشرح لكل إجابة، ودرجتك ومراجعة أخطائك في آخر المجموعة.</p></li>
     </ol>
@@ -10244,7 +10259,7 @@ startGroup("analogy", 0);
   /* تنظيم الواجهة: الشاشة الرئيسية أولاً، وقائمة اليمين فيها الرئيسية واللفظي والكمي فقط.
      باقي الأقسام تُفتح من بطاقات الشاشة الرئيسية، ويظهر قسم واحد في كل مرة. */
   var TARGET_VIEW={
-    platformMap:'home', portals:'home', startSteps:'home', faq:'home', contact:'home', top:'home',
+    platformMap:'home', decemberHome:'home', portals:'home', startSteps:'home', faq:'home', contact:'home', top:'home',
     kafayat:'worksheets', kafayat1:'worksheets', kafayat2:'worksheets', physics3:'worksheets',
     kafayatSubject:'worksheets',
     sections:'verbal', frequent:'verbal', picker:'verbal', quizCard:'verbal', resultCard:'verbal',
@@ -10273,12 +10288,12 @@ startGroup("analogy", 0);
     syncNav(view);
   }
   function reduced(){ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
-  Array.prototype.forEach.call(document.querySelectorAll('.side-btn'), function(btn){
+  Array.prototype.forEach.call(document.querySelectorAll('.side-btn[data-view-target]'), function(btn){
     btn.addEventListener('click', function(){
       var view=btn.getAttribute('data-view-target');
       setSheet('none');
       setView(view);
-      var targetId=view==='verbal'?'sections':(view==='kami'?'kami':null);
+      var targetId=view==='verbal'?'sections':(view==='kami'?'kami':(view==='live'?'live':(view==='worksheets'?'kafayat':null)));
       var t=targetId&&document.getElementById(targetId);
       if(t) t.scrollIntoView({behavior:reduced()?'auto':'smooth', block:'start'});
       else window.scrollTo({top:0, behavior:reduced()?'auto':'smooth'});
