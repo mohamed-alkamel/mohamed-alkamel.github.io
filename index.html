@@ -2016,6 +2016,12 @@
   }
   .freq-more-btn:hover{filter:brightness(1.12)}
   .freq-more-btn:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+  /* ملفات ديسمبر: قسم ظاهر في الصفحة الرئيسية عند القسم اللفظي */
+  .december-home{grid-column:1 / -1; margin:2px 0 8px; scroll-margin-top:96px}
+  .platform-grid{grid-auto-rows:auto}
+  .december-home-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 18px;margin:0 2px 14px}
+  .december-home-head h2{margin:0;font-family:"Amiri",serif;font-size:1.85rem;line-height:1.5;color:var(--heading)}
+  .december-home-head p{margin:0;color:var(--muted);font-weight:600;line-height:1.8}
   /* آخر الصفحة: خطوات التثبيت، الأسئلة الشائعة، التواصل واتساب */
   .install-strip{margin-top:var(--gap)}
   .start-steps{margin-top:var(--gap)}
@@ -2149,13 +2155,46 @@
       <article class="platform-card">
         <span class="platform-no">١</span>
         <h3>القسم اللفظي</h3>
-        <p>التناظر اللفظي ١١٤ سؤالاً في ٦ مجموعات، ثم الأقسام الأكثر تكراراً مرتبة برقم القسم، وباقي الأقسام تحت «عرض كل الأقسام».</p>
+        <p>التناظر اللفظي ١١٤ سؤالاً في ٦ مجموعات، ثم الأقسام الأكثر تكراراً مرتبة برقم القسم، وباقي الأقسام تحت «عرض كل الأقسام». وتجد «ملفات ديسمبر» التفاعلية هنا في الرئيسية تحت هذه البطاقة مباشرة.</p>
         <span class="platform-meta">٢٣٧٢ سؤالاً لفظياً</span>
         <div class="platform-actions">
           <button type="button" data-enter-target="sections">التناظر اللفظي</button>
           <button type="button" class="secondary" data-enter-target="frequent">الأكثر تكراراً</button>
         </div>
       </article>
+  <section class="december-home" id="decemberHome" aria-label="ملفات ديسمبر">
+    <div class="december-home-head sec-head">
+      <span class="sec-eyebrow">القسم اللفظي</span>
+      <h2>ملفات ديسمبر</h2>
+      <p>٥٣ سؤالاً تفاعلياً في ٤ أقسام بتصحيح فوري — القسم الأول ١٤ سؤالاً، وكل قسم من الثلاثة الباقية ١٣ سؤالاً.</p>
+    </div>
+    <div class="freq-grid december-grid">
+<section class="freq-card" aria-label="ملفات ديسمبر — القسم الأول">
+    <div class="freq-head">
+      <span class="freq-badge">ملفات ديسمبر — القسم الأول</span>
+    </div>
+    <div class="freq-form-wrap" id="freqParts159"></div>
+  </section>
+  <section class="freq-card" aria-label="ملفات ديسمبر — القسم الثاني">
+    <div class="freq-head">
+      <span class="freq-badge">ملفات ديسمبر — القسم الثاني</span>
+    </div>
+    <div class="freq-form-wrap" id="freqParts160"></div>
+  </section>
+  <section class="freq-card" aria-label="ملفات ديسمبر — القسم الثالث">
+    <div class="freq-head">
+      <span class="freq-badge">ملفات ديسمبر — القسم الثالث</span>
+    </div>
+    <div class="freq-form-wrap" id="freqParts161"></div>
+  </section>
+  <section class="freq-card" aria-label="ملفات ديسمبر — القسم الرابع">
+    <div class="freq-head">
+      <span class="freq-badge">ملفات ديسمبر — القسم الرابع</span>
+    </div>
+    <div class="freq-form-wrap" id="freqParts162"></div>
+  </section>
+    </div>
+  </section>
       <article class="platform-card quant">
         <span class="platform-no">٢</span>
         <h3>القسم الكمي</h3>
@@ -2188,6 +2227,8 @@
       </article>
     </div>
   </section>
+
+
 
 <script>
 (function(){
@@ -2313,7 +2354,7 @@
     <h2>الأقسام الأكثر تكراراً</h2>
     <p>نماذج الأقسام الأكثر تكراراً مرتبة برقم القسم، كل قسم في بطاقته وبأسئلته المتصلة. أول ١٢ قسماً ظاهرة، وباقي الأقسام تحت زر «عرض كل الأقسام».</p>
     <div class="freq-more-wrap freq-more-top">
-      <button type="button" class="freq-more-btn" id="freqMoreBtnTop" aria-expanded="false" aria-controls="freqGrid">عرض كل الأقسام — باقي ١٤٨ قسماً مرتبة برقم القسم</button>
+      <button type="button" class="freq-more-btn" id="freqMoreBtnTop" aria-expanded="false" aria-controls="freqGrid">عرض كل الأقسام — باقي ١٤٤ قسماً مرتبة برقم القسم</button>
     </div>
   </div>
   <div class="freq-grid" id="freqGrid">
@@ -3404,37 +3445,10 @@
     </div>
     <div class="freq-form-wrap" id="freqParts158"></div>
   </section>
-  <section class="freq-card" aria-label="ملفات ديسمبر — القسم الأول">
-    <div class="freq-head">
-      <span class="freq-badge">ملفات ديسمبر — القسم الأول</span>
-    </div>
-    <div class="freq-form-wrap" id="freqParts159"></div>
-    <div style="padding:0 16px 10px"><a href="december-1.pdf" target="_blank" rel="noopener">نسخة PDF من أسئلة هذا القسم</a></div>
-  </section>
-  <section class="freq-card" aria-label="ملفات ديسمبر — القسم الثاني">
-    <div class="freq-head">
-      <span class="freq-badge">ملفات ديسمبر — القسم الثاني</span>
-    </div>
-    <div class="freq-form-wrap" id="freqParts160"></div>
-    <div style="padding:0 16px 10px"><a href="december-2.pdf" target="_blank" rel="noopener">نسخة PDF من أسئلة هذا القسم</a></div>
-  </section>
-  <section class="freq-card" aria-label="ملفات ديسمبر — القسم الثالث">
-    <div class="freq-head">
-      <span class="freq-badge">ملفات ديسمبر — القسم الثالث</span>
-    </div>
-    <div class="freq-form-wrap" id="freqParts161"></div>
-    <div style="padding:0 16px 10px"><a href="december-3.pdf" target="_blank" rel="noopener">نسخة PDF من أسئلة هذا القسم</a></div>
-  </section>
-  <section class="freq-card" aria-label="ملفات ديسمبر — القسم الرابع">
-    <div class="freq-head">
-      <span class="freq-badge">ملفات ديسمبر — القسم الرابع</span>
-    </div>
-    <div class="freq-form-wrap" id="freqParts162"></div>
-    <div style="padding:0 16px 10px"><a href="december-4.pdf" target="_blank" rel="noopener">نسخة PDF من أسئلة هذا القسم</a></div>
-  </section>
+  
   </div>
   <div class="freq-more-wrap">
-    <button type="button" class="freq-more-btn" id="freqMoreBtn" aria-expanded="false" aria-controls="freqGrid">عرض باقي الأقسام كلها — ١٤٨ قسماً مرتبة برقم القسم</button>
+    <button type="button" class="freq-more-btn" id="freqMoreBtn" aria-expanded="false" aria-controls="freqGrid">عرض باقي الأقسام كلها — ١٤٤ قسماً مرتبة برقم القسم</button>
   </div>
 
   <div class="section-head" id="kami">
@@ -9984,8 +9998,8 @@ $("adminExport").addEventListener("click", function(){
   Array.prototype.forEach.call(clone.querySelectorAll(".freq-more-btn"), function(b){
     b.setAttribute("aria-expanded","false");
     b.textContent = b.id === "freqMoreBtn"
-      ? "عرض باقي الأقسام كلها — ١٤٨ قسماً مرتبة برقم القسم"
-      : "عرض كل الأقسام — باقي ١٤٨ قسماً مرتبة برقم القسم";
+      ? "عرض باقي الأقسام كلها — ١٤٤ قسماً مرتبة برقم القسم"
+      : "عرض كل الأقسام — باقي ١٤٤ قسماً مرتبة برقم القسم";
   });
   var cbody = clone.querySelector("body");
   if (cbody){ cbody.classList.remove("teacher-mode"); cbody.classList.add("gate-closed"); cbody.setAttribute("data-view", "home"); }
@@ -10223,7 +10237,7 @@ startGroup("analogy", 0);
 </script>
 <script>
 (function(){
-  var grid=document.querySelector('.freq-grid');
+  var grid=document.getElementById('freqGrid');
   var btns=document.querySelectorAll('.freq-more-btn');
   if(!grid||!btns.length) return;
   function sync(open){
@@ -10231,7 +10245,7 @@ startGroup("analogy", 0);
       b.setAttribute('aria-expanded', open?'true':'false');
       b.textContent=open
         ? (b.id==='freqMoreBtn'?'طيّ الأقسام الإضافية — إظهار أول ١٢ قسماً فقط':'إخفاء الأقسام الإضافية — إظهار أول ١٢ قسماً فقط')
-        : (b.id==='freqMoreBtn'?'عرض باقي الأقسام كلها — ١٤٨ قسماً مرتبة برقم القسم':'عرض كل الأقسام — باقي ١٤٨ قسماً مرتبة برقم القسم');
+        : (b.id==='freqMoreBtn'?'عرض باقي الأقسام كلها — ١٤٤ قسماً مرتبة برقم القسم':'عرض كل الأقسام — باقي ١٤٤ قسماً مرتبة برقم القسم');
     });
   }
   Array.prototype.forEach.call(btns,function(btn){
