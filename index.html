@@ -2201,6 +2201,7 @@
   </section>
 
     </div>
+    </div>
     <div class="december-part-panel" id="decemberPart2Panel" role="tabpanel" aria-labelledby="decemberTab2" hidden>
       <p class="december-part-summary">١٠١ سؤالاً تفاعلياً في ٤ أقسام بتصحيح فوري — القسم الأول ٢٥ سؤالاً، والثاني ٢٦ سؤالاً، والثالث ٢٤ سؤالاً، والرابع ٢٦ سؤالاً.</p>
     <div class="freq-grid december-grid">
@@ -2230,12 +2231,13 @@
   </section>
 
     </div>
+    </div>
   </section>
         <style>
-    #decemberHome2 .guess-notice { color:#734b00; background:#fff4cb; border:1px solid #d4a735; padding:8px; border-radius:6px; font-weight:700; }
-    #decemberHome2 .opt.correct { background:#fff2a8; border-color:#b88600; }
-    #decemberHome2 .opt.correct .letter { background:#e4b500; border-color:#b88600; color:#302500; }
-    #decemberHome2 .opt.correct .mark { color:#795700; }
+    #decemberPart2Panel .guess-notice { color:#734b00; background:#fff4cb; border:1px solid #d4a735; padding:8px; border-radius:6px; font-weight:700; }
+    #decemberPart2Panel .opt.correct { background:#fff2a8; border-color:#b88600; }
+    #decemberPart2Panel .opt.correct .letter { background:#e4b500; border-color:#b88600; color:#302500; }
+    #decemberPart2Panel .opt.correct .mark { color:#795700; }
 
     #decemberHome .december-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 2px 12px}
     #decemberHome .december-tabs button{border:1.5px solid var(--line);background:var(--surface);color:var(--heading);border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer;min-height:44px}
@@ -2260,7 +2262,9 @@
   tab2.addEventListener('click',function(){showPart(2);});
   var tabs=[tab1,tab2];
   document.getElementById('decemberHome').addEventListener('keydown',function(e){
+    if(e.target!==tab1 && e.target!==tab2) return;
     if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
+    e.preventDefault();
     var current=document.activeElement===tab2?2:1;
     var next=e.key==='ArrowRight'?(current===1?2:1):(current===2?1:2);
     showPart(next); tabs[next-1].focus();
