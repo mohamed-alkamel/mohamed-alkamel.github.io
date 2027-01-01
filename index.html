@@ -2149,7 +2149,7 @@
     <div class="platform-map-head sec-head">
       <span class="sec-eyebrow">ترتيب المنصة</span>
       <h2>أقسام المنصة</h2>
-      <p>القسم اللفظي أولاً، ثم القسم الكمي، فالحصص المباشرة، ثم منهج المدرسة — كل قسم في بطاقته ومجموعاته واضحة.</p>
+      <p>القسم اللفظي أولاً، ثم ملفات ديسمبر، ثم القسم الكمي، فالحصص المباشرة، ثم منهج المدرسة — كل قسم في بطاقته ومجموعاته واضحة.</p>
     </div>
     <div class="platform-grid">
       <article class="platform-card">
@@ -2166,8 +2166,14 @@
     <div class="december-home-head sec-head">
       <span class="sec-eyebrow">القسم اللفظي</span>
       <h2>ملفات ديسمبر</h2>
-      <p>٥٣ سؤالاً تفاعلياً في ٤ أقسام بتصحيح فوري — القسم الأول ١٤ سؤالاً، وكل قسم من الثلاثة الباقية ١٣ سؤالاً.</p>
+      <p>١٥٤ سؤالاً تفاعلياً في ٨ أقسام بتصحيح فوري — الجزء الأول ٥٣ سؤالاً، والجزء الثاني ١٠١ سؤال.</p>
     </div>
+    <div class="december-tabs" role="tablist" aria-label="أجزاء ملفات ديسمبر">
+      <button type="button" role="tab" id="decemberTab1" aria-controls="decemberPart1Panel" aria-selected="true" class="active">الجزء الأول</button>
+      <button type="button" role="tab" id="decemberTab2" aria-controls="decemberPart2Panel" aria-selected="false" tabindex="-1">الجزء الثاني</button>
+    </div>
+    <div class="december-part-panel" id="decemberPart1Panel" role="tabpanel" aria-labelledby="decemberTab1">
+      <p class="december-part-summary">٥٣ سؤالاً تفاعلياً في ٤ أقسام بتصحيح فوري — القسم الأول ١٤ سؤالاً، وكل قسم من الثلاثة الباقية ١٣ سؤالاً.</p>
     <div class="freq-grid december-grid">
 <section class="freq-card" aria-label="ملفات ديسمبر — القسم الأول">
     <div class="freq-head">
@@ -2193,20 +2199,10 @@
     </div>
     <div class="freq-form-wrap" id="freqParts162"></div>
   </section>
+
     </div>
-  </section>
-        <style>
-    #decemberHome2 .guess-notice { color:#734b00; background:#fff4cb; border:1px solid #d4a735; padding:8px; border-radius:6px; font-weight:700; }
-    #decemberHome2 .opt.correct { background:#fff2a8; border-color:#b88600; }
-    #decemberHome2 .opt.correct .letter { background:#e4b500; border-color:#b88600; color:#302500; }
-    #decemberHome2 .opt.correct .mark { color:#795700; }
-  </style>
-  <section class="december-home" id="decemberHome2" aria-label="ملفات ديسمبر - الجزء الثاني">
-    <div class="december-home-head sec-head">
-      <span class="sec-eyebrow">القسم اللفظي</span>
-      <h2>ملفات ديسمبر - الجزء الثاني</h2>
-      <p>١٠١ سؤالاً تفاعلياً في ٤ أقسام بتصحيح فوري — القسم الأول ٢٥ سؤالاً، والثاني ٢٦ سؤالاً، والثالث ٢٤ سؤالاً، والرابع ٢٦ سؤالاً.</p>
-    </div>
+    <div class="december-part-panel" id="decemberPart2Panel" role="tabpanel" aria-labelledby="decemberTab2" hidden>
+      <p class="december-part-summary">١٠١ سؤالاً تفاعلياً في ٤ أقسام بتصحيح فوري — القسم الأول ٢٥ سؤالاً، والثاني ٢٦ سؤالاً، والثالث ٢٤ سؤالاً، والرابع ٢٦ سؤالاً.</p>
     <div class="freq-grid december-grid">
 <section class="freq-card" aria-label="ملفات ديسمبر - الجزء الثاني — القسم الأول">
     <div class="freq-head">
@@ -2232,8 +2228,45 @@
     </div>
     <div class="freq-form-wrap" id="freqParts166"></div>
   </section>
+
     </div>
   </section>
+        <style>
+    #decemberHome2 .guess-notice { color:#734b00; background:#fff4cb; border:1px solid #d4a735; padding:8px; border-radius:6px; font-weight:700; }
+    #decemberHome2 .opt.correct { background:#fff2a8; border-color:#b88600; }
+    #decemberHome2 .opt.correct .letter { background:#e4b500; border-color:#b88600; color:#302500; }
+    #decemberHome2 .opt.correct .mark { color:#795700; }
+
+    #decemberHome .december-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 2px 12px}
+    #decemberHome .december-tabs button{border:1.5px solid var(--line);background:var(--surface);color:var(--heading);border-radius:999px;padding:9px 18px;font-weight:800;cursor:pointer;min-height:44px}
+    #decemberHome .december-tabs button.active{background:var(--primary);border-color:var(--primary);color:#f0deb0}
+    #decemberHome .december-tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+    #decemberHome .december-part-summary{margin:0 2px 12px;color:var(--muted);font-weight:600;line-height:1.8}
+    #decemberHome .december-part-panel[hidden]{display:none}
+  </style>
+<script>
+(function(){
+  var tab1=document.getElementById('decemberTab1'), tab2=document.getElementById('decemberTab2');
+  var panel1=document.getElementById('decemberPart1Panel'), panel2=document.getElementById('decemberPart2Panel');
+  if(!tab1||!tab2||!panel1||!panel2) return;
+  function showPart(part){
+    var first=part===1;
+    tab1.classList.toggle('active',first); tab2.classList.toggle('active',!first);
+    tab1.setAttribute('aria-selected',first?'true':'false'); tab2.setAttribute('aria-selected',first?'false':'true');
+    tab1.tabIndex=first?0:-1; tab2.tabIndex=first?-1:0;
+    panel1.hidden=!first; panel2.hidden=first;
+  }
+  tab1.addEventListener('click',function(){showPart(1);});
+  tab2.addEventListener('click',function(){showPart(2);});
+  var tabs=[tab1,tab2];
+  document.getElementById('decemberHome').addEventListener('keydown',function(e){
+    if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return;
+    var current=document.activeElement===tab2?2:1;
+    var next=e.key==='ArrowRight'?(current===1?2:1):(current===2?1:2);
+    showPart(next); tabs[next-1].focus();
+  });
+})();
+</script>
       <article class="platform-card quant">
         <span class="platform-no">٢</span>
         <h3>القسم الكمي</h3>
